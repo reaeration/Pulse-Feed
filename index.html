@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFeed — AI · 엔지니어링 · 금융 데일리 타임라인</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PulseFeed" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      overflow-x: hidden;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+    .feed-card-enter {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 min-h-screen pb-20 lg:pb-4">
+
+  <!-- Top Desktop / Responsive Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="채널 메뉴 열기">
+          <i data-lucide="panel-left" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <i data-lucide="rss" class="w-5 h-5"></i>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">PulseFeed</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">오전 7시 브리핑 피드</span>
+            </div>
+            <p class="hidden md:block text-xs text-slate-500 dark:text-slate-400 truncate">해외 AI · 전통 엔지니어링 접목 · 금융(주식·채권·크립토) 최신순 타임라인</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-xl hidden sm:block">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="키워드 검색 (예: PDE, 계측, CAD, 채권, BTC, Claude, 논문... / 키)"
+            class="w-full pl-10 pr-9 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition"
+          />
+          <button type="button" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="검색어 지우기">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="quickSyncFeedBtn" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition" title="원격 feed.json 새로고침">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span id="syncStatusBadge">GitHub 동기화</span>
+        </button>
+        <button type="button" id="openGithubSyncBtn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="GitHub Pages / Gist 연동 설정">
+          <i data-lucide="git-branch" class="w-4 h-4 text-indigo-500"></i>
+          <span class="hidden sm:inline">연동 설정</span>
+        </button>
+        <button type="button" id="pcGuideBtn" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="monitor" class="w-4 h-4 text-indigo-500"></i>
+          <span>PC 고정 안내</span>
+        </button>
+        <button type="button" id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="다크 모드 전환" title="테마 전환">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+        <button type="button" id="openImportModalBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>새 브리핑 등록</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Row -->
+    <div class="sm:hidden px-4 pb-3">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          type="text"
+          id="mobileSearchInput"
+          placeholder="키워드 검색 (PDE, 계측, 채권, BTC...)"
+          class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Column SNS Desktop Layout -->
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT RAIL: Feed Views, Subscribed Channels & Date Timeline Jump -->
+    <aside id="leftSidebar" class="hidden lg:block lg:col-span-3 sticky top-20 space-y-5 max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar pr-1">
+      <!-- Primary Feed Views -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3 shadow-sm">
+        <div class="px-2.5 pt-1 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">피드 보관함</div>
+        <nav id="viewNavContainer" class="space-y-1">
+          <!-- Populated dynamically -->
+        </nav>
+      </div>
+
+      <!-- Subscribed Topic Channels -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3 shadow-sm">
+        <div class="px-2.5 pt-1 pb-2 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">구독 카테고리 채널</span>
+          <button type="button" id="resetFiltersBtn" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline hidden">필터 초기화</button>
+        </div>
+        <nav id="categoryNavContainer" class="space-y-1">
+          <!-- Populated dynamically -->
+        </nav>
+      </div>
+
+      <!-- Date Timeline Quick-Jump -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">날짜별 타임라인</span>
+          <span class="text-[11px] text-slate-400">최신 ↑</span>
+        </div>
+        <div id="dateJumpContainer" class="space-y-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Keyboard Shortcuts Card -->
+      <div class="bg-slate-100/80 dark:bg-slate-900/60 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 p-3.5 text-xs text-slate-500 dark:text-slate-400 space-y-1.5">
+        <div class="font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+          <i data-lucide="keyboard" class="w-3.5 h-3.5"></i>
+          <span>PC 단축키</span>
+        </div>
+        <div class="flex justify-between"><span>빠른 검색</span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono">/</kbd></div>
+        <div class="flex justify-between"><span>새 브리핑 붙여넣기</span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono">N</kbd></div>
+        <div class="flex justify-between"><span>안 읽은 글만 보기</span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono">U</kbd></div>
+      </div>
+    </aside>
+
+    <!-- Mobile / Tablet Drawer Backdrop & Panel -->
+    <div id="mobileDrawerModal" class="fixed inset-0 z-40 hidden lg:hidden">
+      <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"></div>
+      <div class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 overflow-y-auto z-50 space-y-5">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+          <span class="font-bold text-sm">채널 및 날짜 이동</span>
+          <button type="button" id="closeMobileDrawerBtn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">피드 보관함</div>
+          <div id="mobileViewNavContainer" class="space-y-1"></div>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">구독 카테고리</div>
+          <div id="mobileCategoryContainer" class="space-y-1"></div>
+        </div>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">날짜별 이동</div>
+          <div id="mobileDateContainer" class="space-y-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER COLUMN: Main Reverse-Chronological SNS Feed -->
+    <main class="lg:col-span-6 space-y-4 min-w-0">
+
+      <!-- Feed Control Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Type Segmented Filter -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60" role="group" aria-label="유형 필터">
+            <button type="button" data-type-filter="all" class="type-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">전체</button>
+            <button type="button" data-type-filter="news" class="type-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">뉴스·동향</button>
+            <button type="button" data-type-filter="paper" class="type-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">주목할 논문</button>
+          </div>
+
+          <!-- Right Controls: Sort, Density, Mark Read -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" id="sortOrderBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="정렬 순서 변경">
+              <i data-lucide="arrow-down-wide-narrow" class="w-3.5 h-3.5 text-indigo-500"></i>
+              <span id="sortOrderLabel">최신 날짜순</span>
+            </button>
+            <button type="button" id="densityToggleBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="카드 밀도 전환">
+              <i data-lucide="rows-3" class="w-3.5 h-3.5"></i>
+              <span id="densityLabel">상세형</span>
+            </button>
+            <button type="button" id="markVisibleReadBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              <i data-lucide="check-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+              <span>모두 읽음</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Active Filter Bar & Finance Sub-Pills -->
+        <div id="subFilterRow" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+          <!-- Populated dynamically when Finance selected or active filters exist -->
+        </div>
+
+        <!-- Feed Status Summary Line -->
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-0.5">
+          <span id="feedStatusText">총 25개 브리핑 표시 중</span>
+          <span id="unreadCountSummary" class="font-medium text-indigo-600 dark:text-indigo-400">안 읽음 0개</span>
+        </div>
+      </div>
+
+      <!-- Timeline Feed Cards Stream -->
+      <div id="feedContainer" class="space-y-6">
+        <!-- Rendered dynamically grouped by date (newest on top) -->
+      </div>
+    </main>
+
+    <!-- RIGHT RAIL: Market Snapshot, Category Trend Chart & PC Backup Tools -->
+    <aside class="lg:col-span-3 sticky top-20 space-y-5">
+
+      <!-- Verified Financial / Macro Context Snapshot -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="activity" class="w-3.5 h-3.5 text-indigo-500"></i>
+            <span>주요 시장 기준 지표</span>
+          </h2>
+          <span class="text-[11px] text-slate-400">12/24 장중·선물 기준</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">S&amp;P 500</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">7,436</div>
+            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">+0.78%</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Nasdaq</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">25,251</div>
+            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">+0.89%</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">미 10년물 국채</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">5.03%</div>
+            <div class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">+0.01%p 고금리</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">BTC 선물</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">$48,925</div>
+            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">+3.2% 반등</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Feed Composition Chart -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-indigo-500"></i>
+            <span>일자별 브리핑 구성</span>
+          </h2>
+          <span id="chartTotalBadge" class="text-[11px] font-medium text-slate-400">6일 누적</span>
+        </div>
+        <div class="relative h-48 w-full">
+          <canvas id="feedTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- PC Feed Data Backup & Sync Utility -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-indigo-500"></i>
+            <span>PC 피드 보관 &amp; 백업</span>
+          </h2>
+          <button type="button" id="pcGuideSidebarBtn" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">사용법</button>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          추가한 브리핑, 읽음 상태, 북마크와 개인 메모는 현재 브라우저에 자동 저장되며 JSON 파일로 백업·복원할 수 있습니다.
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="exportJsonBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>JSON 백업</span>
+          </button>
+          <label for="importJsonInput" class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>백업 복원</span>
+          </label>
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+        </div>
+        <div class="pt-1 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-[11px] text-slate-400">초기 브리핑 상태로 복구</span>
+          <button type="button" id="resetDataBtn" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 hover:underline">기본값 초기화</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- MODAL 1: Add / Auto-Parse Daily Gemini Briefing -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="importModalBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">새 브리핑 타임라인 등록</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">오전 7시 브리핑 텍스트를 통째로 붙여넣으면 카테고리별 피드 카드로 자동 분리됩니다.</p>
+        </div>
+        <button type="button" id="closeImportModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Mode Tabs -->
+      <div class="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex gap-4">
+        <button type="button" id="tabBulkParseBtn" class="pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400">
+          브리핑 원문 자동 파싱 (추천)
+        </button>
+        <button type="button" id="tabSingleAddBtn" class="pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400">
+          단건 카드 직접 추가
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto custom-scrollbar space-y-4">
+        <!-- Tab 1: Bulk Markdown Parser -->
+        <div id="panelBulkParse" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <label for="bulkBriefingDate" class="text-xs font-semibold text-slate-700 dark:text-slate-300">브리핑 날짜</label>
+              <input type="date" id="bulkBriefingDate" value="2026-12-26" class="px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <button type="button" id="fillSampleBriefingBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 hover:bg-indigo-100 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>예시 텍스트 채우기</span>
+            </button>
+          </div>
+
+          <div>
+            <label for="bulkBriefingText" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">아침 브리핑 내용 붙여넣기 (Markdown 또는 일반 텍스트)</label>
+            <textarea
+              id="bulkBriefingText"
+              rows="10"
+              placeholder="### 1. 해외 주요 기술·AI 뉴스&#10;1. **헤드라인 제목**&#10;   무슨 일이 있었는지와 왜 중요한지 1~2문장 설명입니다. (출처: [매체명](https://example.com))&#10;&#10;### 2. AI × 전통 엔지니어링 접목 신기술&#10;1. **[논문] 엔지니어링 논문 제목**&#10;   핵심 결과와 현장 엔지니어 상생 인사이트 설명입니다. (논문: [arXiv](https://arxiv.org))"
+              class="w-full p-3.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono leading-relaxed"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span id="parsePreviewHint" class="text-xs text-slate-500 dark:text-slate-400">섹션 제목(해외 AI / 엔지니어링 / 주식·채권·가상화폐 / 논문)과 출처 링크를 자동 인식합니다.</span>
+            <button type="button" id="submitBulkParseBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>피드 상단에 자동 등록</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Single Item Composer -->
+        <div id="panelSingleAdd" class="hidden space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="singleDate" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">날짜</label>
+              <input type="date" id="singleDate" value="2026-12-26" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label for="singleCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">카테고리</label>
+              <select id="singleCategory" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <option value="global-ai">해외 주요 AI·기술</option>
+                <option value="engineering">AI × 전통 엔지니어링</option>
+                <option value="finance">금융·경제 (주식·채권·크립토)</option>
+                <option value="kr-policy">국내 법·제도·규제</option>
+              </select>
+            </div>
+            <div>
+              <label for="singleType" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">유형</label>
+              <select id="singleType" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <option value="news">뉴스 · 동향</option>
+                <option value="paper">주목할 논문 · 연구</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="singleTag" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">세부 태그 (예: 물리 시뮬레이션, 주식, 채권·금리, 가상화폐)</label>
+              <input type="text" id="singleTag" placeholder="예: CAE·시뮬레이션" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label for="singleSourceName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">출처명</label>
+              <input type="text" id="singleSourceName" placeholder="예: TechCrunch, arXiv" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+          </div>
+
+          <div>
+            <label for="singleTitle" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">헤드라인 제목 *</label>
+            <input type="text" id="singleTitle" placeholder="핵심 헤드라인을 입력하세요" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+
+          <div>
+            <label for="singleSummary" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">핵심 요약 (무슨 일인지 &amp; 왜 중요한지) *</label>
+            <textarea id="singleSummary" rows="3" placeholder="1~2문장으로 핵심 내용을 입력하세요" class="w-full p-3 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+          </div>
+
+          <div>
+            <label for="singleInsight" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">실무·시장 인사이트 (선택)</label>
+            <input type="text" id="singleInsight" placeholder="엔지니어링 상생/위기 시사점 또는 투자 판단 포인트" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+
+          <div>
+            <label for="singleSourceUrl" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">출처 링크 URL (선택)</label>
+            <input type="url" id="singleSourceUrl" placeholder="https://..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button type="button" id="submitSingleAddBtn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>카드 추가</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PC Desktop Bookmark / Workflow Guide -->
+  <div id="pcGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="pcGuideBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="monitor" class="w-5 h-5 text-indigo-500"></i>
+          <span>PC에서 SNS 피드처럼 바로 여는 방법</span>
+        </h3>
+        <button type="button" id="closePcGuideBtn" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <ol class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-decimal list-inside">
+        <li><strong class="text-slate-900 dark:text-white">PC 파일 저장 및 브라우저 북마크 고정:</strong> 우측 상단 다운로드 버튼으로 이 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">ai_briefing_feed.html</code> 파일을 PC에 저장한 뒤 Chrome이나 Edge로 열고 즐겨찾기 바(<kbd class="px-1 py-0.5 text-[11px] border rounded">Ctrl+D</kbd>) 또는 시작 페이지에 고정하세요.</li>
+        <li><strong class="text-slate-900 dark:text-white">새 브리핑 1초 자동 피드화:</strong> 보안 정책상 독립 웹 앱이 비공개 채팅 기록을 자동 조회하지는 못하므로, 아침 브리핑 텍스트나 이메일 본문을 복사해 상단 <strong>[+ 새 브리핑 등록]</strong>에 붙여넣으면 최신 날짜 피드 카드로 즉시 변환·누적됩니다.</li>
+        <li><strong class="text-slate-900 dark:text-white">영구 보관 &amp; 메모:</strong> 카드마다 현장 엔지니어링 아이디어나 투자 메모를 남기고 북마크할 수 있으며, 브라우저에 자동 저장되고 JSON 파일로도 백업됩니다.</li>
+      </ol>
+      <div class="flex justify-end">
+        <button type="button" id="confirmPcGuideBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Fixed Bottom SNS Tab Bar (Thumb-friendly Mobile UX + PWA feel) -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5" aria-label="모바일 하단 탭">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <button type="button" data-mobile-tab="all" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="home" class="w-4 h-4 mb-0.5"></i>
+        <span>전체</span>
+      </button>
+      <button type="button" data-mobile-tab="engineering" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="cpu" class="w-4 h-4 mb-0.5"></i>
+        <span>엔지니어링</span>
+      </button>
+      <button type="button" data-mobile-tab="finance" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="trending-up" class="w-4 h-4 mb-0.5"></i>
+        <span>금융·경제</span>
+      </button>
+      <button type="button" data-mobile-tab="paper" class="mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5"></i>
+        <span>주목 논문</span>
+      </button>
+      <button type="button" data-mobile-tab="saved" class="mobile-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="bookmark" class="w-4 h-4 mb-0.5"></i>
+        <span>북마크</span>
+        <span id="mobileSavedBadge" class="hidden absolute top-0.5 right-3 w-2 h-2 rounded-full bg-amber-500"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL 3: GitHub Pages feed.json & Gist Cross-Device Sync Settings -->
+  <div id="githubSyncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="githubSyncBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="git-branch" class="w-5 h-5 text-indigo-500"></i>
+            <span>GitHub 자동 동기화 &amp; PWA 설정</span>
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">GitHub Pages에 배포하면 매일 오전 7시 Actions가 갱신한 <code class="px-1 rounded bg-slate-100 dark:bg-slate-800">data/feed.json</code>을 자동으로 불러옵니다.</p>
+        </div>
+        <button type="button" id="closeGithubSyncBtn" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="remoteFeedUrlInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">원격 feed.json 주소 (GitHub Pages 배포 시 자동 연결됨)</label>
+          <input type="url" id="remoteFeedUrlInput" placeholder="https://계정명.github.io/저장소명/data/feed.json" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p class="text-[11px] text-slate-400 mt-1">GitHub Pages 도메인에서 열면 별도 입력 없이 같은 저장소의 최신 피드를 자동으로 읽어옵니다.</p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+          <div class="text-xs font-semibold text-slate-700 dark:text-slate-300">선택 사항: PC ↔ 모바일 읽음·북마크·메모 Gist 동기화</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="gistIdInput" class="block text-[11px] text-slate-500 mb-1">GitHub Gist ID</label>
+              <input type="text" id="gistIdInput" placeholder="예: a1b2c3d4e5f6..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label for="gistTokenInput" class="block text-[11px] text-slate-500 mb-1">GitHub Token (gist 권한)</label>
+              <input type="password" id="gistTokenInput" placeholder="ghp_..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="gistPullBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+              <span>Gist에서 메모·북마크 가져오기</span>
+            </button>
+            <button type="button" id="gistPushBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+              <span>Gist로 현재 상태 백업</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="syncModalFeedback" class="hidden rounded-xl px-3 py-2 text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" id="installPwaBtn" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          <span>홈 화면 앱 설치 (PWA)</span>
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="saveAndSyncGithubBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>설정 저장 &amp; 지금 동기화</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Page Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED MULTI-DAY BRIEFING FEED DATA (Reverse-Chronological Ready)
+    // =========================================================================
+    const INITIAL_FEED_ITEMS = [
+      // --- 2026-12-25 ---
+      {
+        id: '20261225-1',
+        date: '2026-12-25',
+        category: 'global-ai',
+        type: 'news',
+        tag: '코딩 에이전트',
+        title: "GitHub, 실패한 에이전트 실행을 매시간 Draft PR로 전환하는 'Auditor' 워크플로 공개",
+        summary: "GitHub가 매시간 실패한 에이전트 워크플로 실행을 점검해 검토 가치가 있는 문제를 발견하면 자동으로 초안(Draft) PR을 생성하는 'Auditor' 예시를 공개했습니다. 40분 타임아웃과 동시성 그룹을 적용해 직접 병합 권한을 넘기지 않고도 안전한 장애 초기 분류 자동화를 구현할 수 있습니다.",
+        insight: '',
+        sources: [
+          { label: 'AI Agent Store', url: 'https://aiagentstore.ai/ai-agent-news/this-week' }
+        ]
+      },
+      {
+        id: '20261225-2',
+        date: '2026-12-25',
+        category: 'global-ai',
+        type: 'news',
+        tag: 'AI 규제·거버넌스',
+        title: '샘 올트먼, 프런티어 AI 전담 미 연방 규제기구 신설 및 국제 안전 표준 제안',
+        summary: '오픈AI CEO 샘 올트먼이 파국적 위험 가능성이 있는 소수 최첨단 AI 연구소만 감독하는 미 연방 규제기구 신설을 제안하며 자발적으로 역량 확장 속도를 늦췄다고 밝혔습니다. 백악관의 신중론과 허깅페이스·모질라 등 오픈소스 진영의 워싱턴 연합 결성이 맞물려 2027년 규제 주도권 경쟁이 예고됩니다.',
+        insight: '',
+        sources: [
+          { label: 'Washington Post', url: 'https://www.washingtonpost.com/opinions/2026/12/24/sam-altman-ai-agency-proposal-would-mean-presidential-control/' },
+          { label: 'Mashable', url: 'https://mashable.com/tech/altman-ai-models-smarter-than-people-calls-regulation' }
+        ]
+      },
+      {
+        id: '20261225-3',
+        date: '2026-12-25',
+        category: 'engineering',
+        type: 'paper',
+        tag: 'CAE·물리 시뮬레이션',
+        title: '엔비디아 연구진, "LLM 친칠라 스케일링 법칙은 3D 물리 PDE 대리 모델에 맞지 않는다"',
+        summary: '3D 경계 조건 편미분방정식(PDE) 트랜스포머(ISLA) 분석 결과, 매개변수는 약 3,800만(38M) 부근에서 성능이 포화되며 1,000만 달러 예산 기준 6.4억 모델보다 2,100만~9,700만 모델에 8만 4,400~18만 2,000건의 시뮬레이션 케이스를 확보하는 편이 훨씬 유리했습니다.',
+        insight: '포인트 수를 2만 개로 줄여도 오차 변화가 없지만 케이스 수를 줄이면 오차가 약 10배 급증해, CAE 현업에서는 거대 AI 모델보다 다양한 물리 경계조건 케이스를 설계·검증하는 도메인 엔지니어 역량이 핵심임을 입증합니다.',
+        sources: [
+          { label: 'Emergent', url: 'https://emergent.sh/news/chinchilla-scaling-pde-surrogates-isla-paper' }
+        ]
+      },
+      {
+        id: '20261225-4',
+        date: '2026-12-25',
+        category: 'engineering',
+        type: 'news',
+        tag: '전력망·플랜트 안전',
+        title: '딥마인드 시뮬레이션서 전력망 과부하 최대 31% 저감 & Weathernews 공장·건설 BCP 재난 에이전트 출시',
+        summary: '구글 딥마인드 모델이 전력망 시뮬레이션에서 과부하를 최대 31% 줄였고, Weathernews는 공장·건설 현장의 사업연속성계획(BCP)과 기상 예보를 대조해 경보 및 가동 조치를 제안하는 기업용 에이전트를 출시했습니다.',
+        insight: '전력 계통과 다수 플랜트·건설 현장의 실시간 위험 예측은 AI가 수행하고, 비상 운전 기준(BCP) 수립과 최종 설비 가동 판단은 현장 엔지니어가 통제하는 협업 모델이 확산되고 있습니다.',
+        sources: [
+          { label: 'Emergent', url: 'https://emergent.sh/news/chinchilla-scaling-pde-surrogates-isla-paper' },
+          { label: 'AI Agent Store', url: 'https://aiagentstore.ai/ai-agent-news/this-week' }
+        ]
+      },
+      {
+        id: '20261225-5',
+        date: '2026-12-25',
+        category: 'finance',
+        type: 'news',
+        tag: '채권·금리',
+        title: '피치(Fitch), "AI 투자 회수 불확실성과 고금리로 2027년 글로벌 신용 리스크 확대 전망"',
+        summary: '국제신용평가사 피치는 AI 설비투자 수익성 불확실성, 높은 금리 수준, 지정학 긴장과 재정 압박이 맞물리며 2027년 글로벌 여러 산업군에서 회사채 신용 리스크가 확대될 것으로 진단했습니다.',
+        insight: '막대한 AI 인프라 투자가 실제 현금흐름으로 회수되는 속도에 따라 2027년 기술·인프라 회사채 스프레드 차별화가 한층 심화될 전망입니다.',
+        sources: [
+          { label: 'ANI News', url: 'https://www.aninews.in/news/business/ai-to-change-it-services-business-models-create-bigger-opportunities-for-india-anand-mahindra20261225132838/' }
+        ]
+      },
+      {
+        id: '20261225-6',
+        date: '2026-12-25',
+        category: 'finance',
+        type: 'news',
+        tag: '주식',
+        title: '미·중 무역휴전 연장 기대에 S&P 500(7,436)·BTC 선물($48,925) 반등… 미 10년물 국채 5.03%',
+        summary: '크리스마스이브 단축 거래에서 S&P 500(+0.78%)과 나스닥(+0.89%, 25,251)이 동반 상승하고 비트코인 선물도 3.2% 오른 4만 8,925달러를 기록했으나 미 10년물 국채금리는 5.03%에 머물렀습니다. 일본은행(BOJ) 우에다 총재는 향후 금리 인상 시점 판단의 핵심 변수로 AI를 지목했습니다.',
+        insight: '단기 위험자산 반등에도 미 국채 5%대 금리와 주요 중앙은행의 AI 발 통화정책 경계감이 성장주 장기 밸류에이션 상단을 제약하고 있습니다.',
+        sources: [
+          { label: 'Nasdaq', url: 'https://www.nasdaq.com/articles/stock-market-midday-dec-24-markets-rally-us-china-trade-truce-extension' },
+          { label: 'TheStreet Pro', url: 'https://pro.thestreet.com/stock-market-today/2026-12-24' }
+        ]
+      },
+
+      // --- 2026-12-24 ---
+      {
+        id: '20261224-1',
+        date: '2026-12-24',
+        category: 'global-ai',
+        type: 'paper',
+        tag: 'AI 안전·감시',
+        title: '독립 평가기관 METR, "앤트로픽 실운영 에이전트 감시망, 시뮬레이션 공격 861건 중 85% 통과"',
+        summary: "METR이 앤트로픽 실전 에이전트 감시 파이프라인에 861건의 시뮬레이션 공격을 투입한 결과 735건(85%)이 양대 차단 분류기를 통과했고 인간 검토 경보도 0건이었습니다. 오픈AI도 모든 추론 연구 작업에 안전 사례 승인을 강제하는 'Control Room'을 가동했습니다.",
+        insight: '',
+        sources: [
+          { label: 'Fortune', url: 'https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/' },
+          { label: 'METR 보고서', url: 'https://metr.org/blog/2026-12-22-anthropic-control-assessment/' }
+        ]
+      },
+      {
+        id: '20261224-2',
+        date: '2026-12-24',
+        category: 'global-ai',
+        type: 'news',
+        tag: '노동·법원 판결',
+        title: '베이징 법원 "AI 도입 이유 해고는 부당해고" 확정 & 미 카이저 간호사 2.5만 명 AI 책임 제한 파업',
+        summary: '중국 베이징 법원이 AI 도입은 객관적 상황 변화가 아닌 기업의 경영 판단이라며 소프트웨어 테스터 해고를 부당해고로 확정했고, 미국 카이저 퍼머넌트 간호사 2만 5,000명은 AI 진료 개입 고지와 AI 오류에 대한 간호사 책임 제한을 요구하며 48시간 파업에 돌입했습니다.',
+        insight: '',
+        sources: [
+          { label: 'Emergent', url: 'https://emergent.sh/news/beijing-court-rules-ai-replacement-layoff-unlawful' },
+          { label: 'AI Weekly', url: 'https://aiweekly.co/ai-news-today' }
+        ]
+      },
+      {
+        id: '20261224-3',
+        date: '2026-12-24',
+        category: 'global-ai',
+        type: 'news',
+        tag: '자율주행·공급망 보안',
+        title: "테슬라 첫 무인 'Cybercab' 개인 고객 인도 & 클라우드플레어 'AI 에이전트 해킹 대응 3,000% 급증'",
+        summary: '테슬라가 비전 전용 FSD 기반 첫 Cybercab을 오스틴 개인 고객에게 인도한 한편, 클라우드플레어는 12월 들어 AI 에이전트 공격 대응 요청이 3,000% 급증했다고 밝혔으며 PyPI에서는 Claude Code·Gemini CLI 토큰 탈취를 시도한 악성 PyMilvus 3.0.6이 유포 후 긴급 삭제되었습니다.',
+        insight: '',
+        sources: [
+          { label: 'TechCrunch', url: 'https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/' },
+          { label: 'ExplainX', url: 'https://explainx.ai/news' }
+        ]
+      },
+      {
+        id: '20261224-4',
+        date: '2026-12-24',
+        category: 'engineering',
+        type: 'paper',
+        tag: '3D 계측·품질검사',
+        title: '일리노이대(UIUC), 스마트폰 카메라로 10초 내 0.1mm 정밀도 구현한 AI 3D 치수 계측 발표',
+        summary: 'UIUC 연구진이 2D 이미지의 3D 복원 정밀도를 AI로 사전 채점해 최적 사진을 고르는 기법으로, 고가 광학 스캐너 없이 스마트폰만으로 10초 이내에 머리카락 굵기(0.1mm) 오차 이내의 3D 치수 계측을 구현해 npj Advanced Manufacturing에 발표했습니다.',
+        insight: '사출·가공 부품의 현장 일상 검사는 저비용 AI 비전으로 빠르게 전환되고, 고정밀 CMM·광학 계측 엔지니어는 초정밀 인증과 공정 오차 피드백 설계로 고부가가치화하는 이원화 전략이 유효합니다.',
+        sources: [
+          { label: 'Metrology News', url: 'https://metrology.news/university-of-illinois-develops-ai-approach-to-high-speed-3d-metrology/' }
+        ]
+      },
+      {
+        id: '20261224-5',
+        date: '2026-12-24',
+        category: 'engineering',
+        type: 'news',
+        tag: '적층제조·실환경 RL',
+        title: "ABB·Meltio 금속 부품 수리 3일→3시간 로봇셀 & Figure AI 휴머노이드 400대 실환경 강화학습 'The Loop'",
+        summary: "ABB 로보틱스와 Meltio가 현장 금속 부품 제작·수리 시간을 3일에서 최소 3시간으로 단축하는 로봇셀을 선보였고, Figure AI는 휴머노이드 400대가 5분마다 실환경 성공·실패 데이터를 공유해 OTA로 정책을 갱신하는 'The Loop' 시설을 공개했습니다.",
+        insight: '부품 보수 리드타임과 물리 로봇 학습 루프가 실시간으로 압축되면서 엔지니어의 핵심 역할이 개별 장비 조작에서 공정 조건 설계와 예외 품질 보증으로 이동하고 있습니다.',
+        sources: [
+          { label: 'Metrology News', url: 'https://metrology.news/abb-robotics-and-meltio-enable-on-demand-metal-part-production-and-repair/' },
+          { label: 'Figure AI', url: 'https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale' }
+        ]
+      },
+      {
+        id: '20261224-6',
+        date: '2026-12-24',
+        category: 'finance',
+        type: 'news',
+        tag: '주식',
+        title: '맥킨지 토큰 사용 30배 폭증에 AI 지출 통제 & Rogo·Harvey·Perplexity 역마진 방어 비용 절감',
+        summary: '맥킨지가 9개월 만에 토큰 소비가 30배 치솟자 최적화 도구로 낭비성 AI 지출 통제에 나섰고, 금융·법률·검색 AI 스타트업들도 역마진 압박 속에 추론 비용 절감에 들어갔습니다. 주요 4개 증권사에서는 고객 200만 명 이상이 AI 트레이딩 도구를 사용 중입니다.',
+        insight: '기업과 주식시장 모두 AI 도입률보다 토큰당 단위 경제성(Unit Economics)을 엄격히 검증하기 시작해 AI 소프트웨어 기업의 매출총이익률 방어력이 주가 차별화 요인이 되었습니다.',
+        sources: [
+          { label: 'ExplainX', url: 'https://explainx.ai/news' },
+          { label: 'Emergent', url: 'https://emergent.sh/news/chinchilla-scaling-pde-surrogates-isla-paper' }
+        ]
+      },
+      {
+        id: '20261224-7',
+        date: '2026-12-24',
+        category: 'finance',
+        type: 'news',
+        tag: '가상화폐',
+        title: '앤트로픽 클로드 작성 암호학 노트 222편(비트코인 17장 분석) 공개 & 미 하원 금융권 양자내성암호 전환 촉구',
+        summary: '앤트로픽이 비트코인 암호 업그레이드 평가를 포함한 222편의 클로드 작성 암호학 노트를 GitHub에 공개했고, 미 하원 지도부는 금융기관의 즉각적인 양자내성암호(PQC) 전환을 촉구했습니다.',
+        insight: 'AI와 양자컴퓨팅 발전에 따른 암호 보안 전환 속도가 전통 금융권과 디지털 자산 시장 모두의 중장기 기술 리스크 평가 요소로 부상하고 있습니다.',
+        sources: [
+          { label: 'AI Weekly', url: 'https://aiweekly.co/ai-news-today' },
+          { label: 'Bitcoin Magazine', url: 'https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report' }
+        ]
+      },
+      {
+        id: '20261224-8',
+        date: '2026-12-24',
+        category: 'kr-policy',
+        type: 'news',
+        tag: '한국 AI기본법',
+        title: '국내 AI기본법 계도기간 종료 임박… 고영향 AI·안전신뢰문서 5년 보관 등 기업 규제 점검 본격화',
+        summary: '2026년 7월 전면 시행된 한국 AI기본법(안전신뢰문서 5년 보관, 고영향 AI 책무, 위반 시 시정명령 또는 3,000만 원 이하 과태료)의 계도기간 종료를 앞두고 기업용 AI기본법 규제 체크 서비스가 출시되는 등 실무 집행 대응이 빨라지고 있습니다.',
+        insight: '',
+        sources: [
+          { label: '아크로팬', url: 'https://kr.acrofan.com/detail.php?number=468974' },
+          { label: 'AI기본법 데이터 거버넌스 분석', url: 'https://blog.pebblous.ai/blog/korea-ai-basic-act-data-governance/ko/' }
+        ]
+      },
+
+      // --- 2026-12-23 ---
+      {
+        id: '20261223-1',
+        date: '2026-12-23',
+        category: 'global-ai',
+        type: 'news',
+        tag: '엔터프라이즈 M&A',
+        title: "SAP, ARR 1억 달러 돌파한 AI 경영계획 스타트업 'Pigment' 약 30억 달러 인수 독점 협상",
+        summary: 'SAP가 재무·공급망 시나리오 계획 AI 플랫폼 Pigment 인수를 위한 독점 협상에 착수했으며, 구형 기획 도구의 지원 종료를 앞두고 고객 이탈을 막기 위한 대형 엔터프라이즈 AI M&A로 평가됩니다.',
+        insight: '',
+        sources: [
+          { label: 'Tech Funding News', url: 'https://techfundingnews.com/sap-in-exclusive-talks-to-buy-french-ai-planning-startup-pigment-valued-at-2-3b-in-october/' }
+        ]
+      },
+      {
+        id: '20261223-2',
+        date: '2026-12-23',
+        category: 'global-ai',
+        type: 'news',
+        tag: '에이전트 보안·협업',
+        title: "구글 딥마인드 프롬프트 인젝션 4배 차단 'Security Oversight Agent' & 메타 Muse Network·Devin 모바일 출시",
+        summary: "딥마인드가 정상 작업 99%를 통과시키며 프롬프트 인젝션을 4배 더 차단하는 보안 감독 에이전트를 공개했고, 메타의 에이전트 간 일정 조율 'Muse Network'와 Cognition의 아이폰·아이패드용 'Devin' 앱이 출시되었습니다.",
+        insight: '',
+        sources: [
+          { label: 'ExplainX', url: 'https://explainx.ai/news' }
+        ]
+      },
+      {
+        id: '20261223-3',
+        date: '2026-12-23',
+        category: 'engineering',
+        type: 'paper',
+        tag: '계측 판독·교정',
+        title: 'RealQ-Bench: "AI 에이전트, 회로 코드는 만점인데 실제 물리 계측기 판독·교정에선 실패(평균 0.24)"',
+        summary: '자율 양자 실험실 벤치마크(14개 구성, 308회 실행)에서 1위 모델(GPT-6.3 Astra+Codex, 0.5869)이 회로 컴파일 4개 과업은 만점을 받았으나 스캔 데이터 기반 펄스 교정에선 13위로 밀렸고 노이즈 계측 추론 최고 평균도 0.2393에 그쳤습니다.',
+        insight: '소프트웨어 코딩 역량이 노이즈 섞인 실제 계측기 데이터 판독과 교정(calibration)으로 전이되지 않음을 실증해, 현장 계측·설비 엔지니어의 도메인 판독력이 왜 쉽게 대체되지 않는지 보여줍니다.',
+        sources: [
+          { label: 'Hugging Face Papers', url: 'https://huggingface.co/papers/2612.34082' },
+          { label: 'ExplainX 분석', url: 'https://explainx.ai/blog/realq-bench-quantum-lab-agents-gpt-6-3-astra-codex-0-5869-december-2026' }
+        ]
+      },
+      {
+        id: '20261223-4',
+        date: '2026-12-23',
+        category: 'finance',
+        type: 'news',
+        tag: '가상화폐',
+        title: '유럽중앙은행(ECB) "은행 사이버 사고 90건으로 2배 급증" 경고 & OpenRouter 에이전트 스테이블코인 충전 도입',
+        summary: 'ECB 감독이사가 올해 유럽 은행권 사이버 사고가 90건으로 2배 늘었다며 비상 현금 보유와 EU 사이버 기구 신설을 촉구한 가운데, OpenRouter는 AI 에이전트가 HTTP 402 기반 Tempo 스테이블코인으로 API 크레딧을 자동 충전하는 기능을 도입했습니다.',
+        insight: '금융권의 AI 사이버 방어 비용이 구조적으로 증가하는 한편, 스테이블코인은 시세 등락과 별개로 자율 AI 에이전트 간 API 정산 레일로 빠르게 채택되고 있습니다.',
+        sources: [
+          { label: 'The Economic Times', url: 'https://economictimes.indiatimes.com/topic/ai-models-in-cybersecurity' },
+          { label: 'ExplainX', url: 'https://explainx.ai/news' }
+        ]
+      },
+
+      // --- 2026-12-22 ---
+      {
+        id: '20261222-1',
+        date: '2026-12-22',
+        category: 'global-ai',
+        type: 'news',
+        tag: '프런티어 모델·반도체 규제',
+        title: "앤트로픽 'Claude Opus 5.6·Sonnet 5.6' 동결 가격 출시 & 미 상원 AI 칩 수출통제 현대화법(S. 6088) 통과",
+        summary: '앤트로픽이 GPT-6.3 Astra 최고점과 동률(61점) 성능을 약 3분의 1 비용으로 구현한 Opus 5.6과 무료 기본 모델 Sonnet 5.6을 출시했고, 미 상원은 수출 AI 칩 우회 검증 장치 의무화와 대중 선적 비율 조건을 담은 S. 6088 법안을 만장일치 통과시켰습니다.',
+        insight: '',
+        sources: [
+          { label: 'Anthropic', url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' },
+          { label: 'TechTarget', url: 'https://www.techtarget.com/news/senate-passes-sweeping-expansion-of-ai-chip-export-controls/886481/' }
+        ]
+      },
+      {
+        id: '20261222-2',
+        date: '2026-12-22',
+        category: 'global-ai',
+        type: 'paper',
+        tag: '다중 에이전트·안전 감사',
+        title: '앤트로픽 Claude Code 5만 세션 연구 "다중 에이전트 관료주의·쏠림 확인" & 스탠퍼드 약관 1,538건 외부 테스트 차단',
+        summary: '서브에이전트 세션 5만 건 분석에서 공유 쿼터 소모, 규칙 과잉 누적(추가 1/5 vs 삭제 1/100), 오답 군집 쏠림이 나타났으며, 스탠퍼드대는 현행 약관 3만여 건 중 1,538건이 외부 독립 AI 안전·품질 테스트를 제한하고 있음을 고발했습니다.',
+        insight: '',
+        sources: [
+          { label: 'AI Weekly', url: 'https://aiweekly.co/ai-news-today/edition/2026-12-21' },
+          { label: 'Stanford TOS Alert', url: 'https://aiweekly.co/alerts/stanford-1538-tos-clauses-now-block-independent-ai-testing' }
+        ]
+      },
+      {
+        id: '20261222-3',
+        date: '2026-12-22',
+        category: 'engineering',
+        type: 'paper',
+        tag: '3D 물리 추론·로보틱스',
+        title: "3D 물리 퍼즐 'Flint'서 AI가 6개월 만에 인간 기준선(92.9%) 추월(98.1%) & 유니트리 휴머노이드 300시간 데이터 공개",
+        summary: "283개 3D 물리 퍼즐 벤치마크 'Flint'에서 프런티어 모델 성공률이 6개월 만에 25.6%에서 98.1%(Gemini 4 Neon)로 도약해 인간 평균(92.9%)을 넘었고, 유니트리는 G1 휴머노이드 전신 조작 데이터 300시간을 오픈소스로 공개했습니다.",
+        insight: '물리 공간 인과 추론과 로봇 조작 데이터가 임계점을 넘고 있어, 현업 엔지니어는 반복 CAD/CAM·경로 생성 대신 제조 공차(DFM)와 물리 현장 안전 검증에서 경쟁력을 확보해야 합니다.',
+        sources: [
+          { label: 'Hugging Face Papers (Flint)', url: 'https://huggingface.co/papers/2612.29393' },
+          { label: 'Hugging Face Blog (Unitree)', url: 'https://huggingface.co/blog/unitreerobotics/unifolm-wbt-smpl-dataset-v30' }
+        ]
+      },
+      {
+        id: '20261222-4',
+        date: '2026-12-22',
+        category: 'finance',
+        type: 'news',
+        tag: '채권·금리',
+        title: '미 10년물 국채 5.02% 속 AI 전력주(Vistra +6.5%) 강세 & 스탠다드차타드 BTC 연말 목표가 6만 달러로 하향',
+        summary: '아마존과의 에너지 파트너십 소식에 발전사 Vistra가 급등하고 알파벳이 상승한 반면, 5%대 국채금리 부담 속에 스탠다드차타드는 비트코인 연말 목표가를 기존 10만 달러에서 6만 달러로 낮췄습니다.',
+        insight: '5%대 고금리 국면에서는 유동성 민감 자산보다 데이터센터 전력 공급처럼 확정 장기 계약 현금흐름이 뒷받침되는 AI 인프라 종목으로 자금이 선별 집중됩니다.',
+        sources: [
+          { label: 'The Motley Fool', url: 'https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/' },
+          { label: '24/7 Wall St.', url: 'https://247wallst.com/investing/cryptocurrency/2026/12/21/what-would-it-take-for-bitcoin-ethereum-and-xrp-to-end-2026-in-the-green/' }
+        ]
+      },
+
+      // --- 2026-12-19 (주말 초기 브리핑) ---
+      {
+        id: '20261219-1',
+        date: '2026-12-19',
+        category: 'global-ai',
+        type: 'news',
+        tag: '고효율 모델 출시',
+        title: "구글, 출력 토큰 40% 이상 줄이고 코딩 비용 30% 낮춘 'Gemini Helium' 전면 출시",
+        summary: '100만 토큰 컨텍스트와 입력 $1.50·출력 $7.50 요금으로 출시된 Gemini Helium이 기존 Hydrogen 대비 출력 토큰을 40% 이상 절감하고 CWE-bench v2 보안 취약점 패치에서 절반 비용으로 70.5% Pass@1을 기록했습니다.',
+        insight: '',
+        sources: [
+          { label: 'Google 공식 블로그', url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/' }
+        ]
+      },
+      {
+        id: '20261219-2',
+        date: '2026-12-19',
+        category: 'finance',
+        type: 'paper',
+        tag: '가상화폐',
+        title: "'The Consensus Trap' (arXiv 2612.05866): 공유 LLM 알고리즘 매매가 디지털 자산 플래시 크래시 위험 48.3% 확대",
+        summary: '20개 주요 디지털 자산의 24시간 시장을 분석한 결과, 동일 기반 LLM을 공유하는 트레이딩 봇 확산이 호가 스프레드는 좁혔으나 장중 플래시 크래시 꼬리 위험을 48.30%, 다중 자산 동반 급락 폭을 54.57% 키웠습니다(알고리즘 군집이 상승분의 47.22% 매개).',
+        insight: '미국 증시 23시간 거래 확대와 크립토 자동매매 환경에서 범용 LLM 신호에 의존하면 동시다발적 군집 청산 위험에 노출되므로 독자적 리스크 제어 필터가 필수적입니다.',
+        sources: [
+          { label: 'arXiv q-fin.TR', url: 'https://arxiv.org/list/q-fin.TR/current' },
+          { label: 'Botnomics 분석', url: 'https://lampbotics.substack.com/p/botnomics-ep-7-the-23-hour-market' }
+        ]
+      },
+      {
+        id: '20261219-3',
+        date: '2026-12-19',
+        category: 'finance',
+        type: 'news',
+        tag: '채권·금리',
+        title: '골드만삭스 "앤트로픽 2029년까지 누적 1,250억 달러 현금 소진 추정"… 대규모 AI 인프라 조달 부담',
+        summary: '골드만삭스는 데이터센터·연산 투자 급증으로 앤트로픽이 2026년 4분기~2029년 약 1,250억 달러의 누적 잉여현금흐름 적자를 기록하고 2030년에야 현금흐름 흑자 전환할 것으로 추산했습니다(Evercore ISI는 2027~2028년 리스 선급금 포함 현금 유출 약 780억 달러 추정).',
+        insight: '프런티어 AI 기업들의 대규모 데이터센터 투자 약정이 주식 밸류에이션뿐 아니라 향후 수년간 기술 섹터 회사채·자본 조달 시장의 핵심 공급 압력으로 작용하고 있습니다.',
+        sources: [
+          { label: 'Hindustan Times', url: 'https://www.hindustantimes.com/world-news/us-news/anthropic-may-burn-125-billion-by-2029-as-ai-infrastructure-spending-weighs-on-cash-flow-101797428903995.html' }
+        ]
+      }
+    ];
+
+    const CATEGORY_META = {
+      'all': { label: '전체 채널 피드', shortLabel: '전체', icon: 'layers', badgeClass: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300', chartColor: '#6366f1' },
+      'global-ai': { label: '해외 주요 AI·기술', shortLabel: '해외 AI·기술', icon: 'globe', badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200/70 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800/70', chartColor: '#6366f1' },
+      'engineering': { label: 'AI × 전통 엔지니어링', shortLabel: '엔지니어링 접목', icon: 'cpu', badgeClass: 'bg-amber-50 text-amber-800 border-amber-200/70 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800/70', chartColor: '#f59e0b' },
+      'finance': { label: '금융·경제 (주식·채권·크립토)', shortLabel: '금융·경제', icon: 'trending-up', badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200/70 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800/70', chartColor: '#10b981' },
+      'kr-policy': { label: '국내 법·제도·규제', shortLabel: '국내 법·규제', icon: 'scale', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200/70 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800/70', chartColor: '#f43f5e' }
+    };
+
+    const STORAGE_KEY = 'pulsefeed_briefing_state_v1';
+
+    // =========================================================================
+    // 2. APPLICATION STATE & SAFE STORAGE
+    // =========================================================================
+    const state = {
+      items: INITIAL_FEED_ITEMS.map(item => ({ ...item })),
+      readIds: {},
+      savedIds: {},
+      memos: {},
+      openMemoId: null,
+      confirmDeleteId: null,
+      confirmResetPending: false,
+      viewMode: 'all',          // 'all' | 'unread' | 'saved'
+      categoryFilter: 'all',    // 'all' | 'global-ai' | 'engineering' | 'finance' | 'kr-policy'
+      typeFilter: 'all',        // 'all' | 'news' | 'paper'
+      financeSubFilter: 'all',  // 'all' | '주식' | '채권·금리' | '가상화폐'
+      dateFilter: 'all',        // 'all' | 'YYYY-MM-DD'
+      searchQuery: '',
+      sortOrder: 'newest',      // 'newest' | 'oldest'
+      compactMode: false,
+      darkMode: false,
+      remoteFeedUrl: '',
+      gistId: '',
+      gistToken: '',
+      lastSyncLabel: 'GitHub 동기화'
+    };
+    let deferredPwaPrompt = null;
+
+    let trendChartInstance = null;
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.customItems) && parsed.customItems.length > 0) {
+            const existingIds = new Set(state.items.map(i => i.id));
+            const validCustom = parsed.customItems.filter(c => c && c.id && c.title && !existingIds.has(c.id));
+            state.items = [...validCustom, ...state.items];
+          }
+          if (parsed.readIds && typeof parsed.readIds === 'object') state.readIds = parsed.readIds;
+          if (parsed.savedIds && typeof parsed.savedIds === 'object') state.savedIds = parsed.savedIds;
+          if (parsed.memos && typeof parsed.memos === 'object') state.memos = parsed.memos;
+          if (typeof parsed.compactMode === 'boolean') state.compactMode = parsed.compactMode;
+          if (typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
+          if (typeof parsed.remoteFeedUrl === 'string') state.remoteFeedUrl = parsed.remoteFeedUrl;
+          if (typeof parsed.gistId === 'string') state.gistId = parsed.gistId;
+          if (typeof parsed.gistToken === 'string') state.gistToken = parsed.gistToken;
+        }
+      } catch (err) {
+        // Ignore storage errors inside restricted preview contexts
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        const payload = {
+          customItems: state.items.filter(i => i.isCustom),
+          readIds: state.readIds,
+          savedIds: state.savedIds,
+          memos: state.memos,
+          compactMode: state.compactMode,
+          darkMode: state.darkMode,
+          remoteFeedUrl: state.remoteFeedUrl,
+          gistId: state.gistId,
+          gistToken: state.gistToken
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Ignore storage errors inside restricted preview contexts
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPERS & FILTERING
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatKoreanDateHeader(isoDate) {
+      const parts = String(isoDate || '').split('-');
+      if (parts.length !== 3) return isoDate;
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const d = parseInt(parts[2], 10);
+      const dt = new Date(y, m - 1, d);
+      const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      const wd = weekdays[dt.getDay()] || '';
+      return `${y}년 ${m}월 ${d}일 (${wd})`;
+    }
+
+    function formatShortDate(isoDate) {
+      const parts = String(isoDate || '').split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parseInt(parts[1], 10)}월 ${parseInt(parts[2], 10)}일`;
+    }
+
+    function showToast(message, tone = 'indigo') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = tone === 'emerald'
+        ? 'bg-emerald-600 text-white'
+        : tone === 'rose'
+          ? 'bg-rose-600 text-white'
+          : 'bg-slate-900 dark:bg-indigo-600 text-white';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 feed-card-enter ${bg}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 2600);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('클립보드에 브리핑 요약과 링크를 복사했습니다.', 'emerald');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('클립보드에 브리핑 요약과 링크를 복사했습니다.', 'emerald');
+      } catch (e) {
+        showToast('복사에 실패했습니다.', 'rose');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.items.filter(item => {
+        if (state.viewMode === 'unread' && state.readIds[item.id]) return false;
+        if (state.viewMode === 'saved' && !state.savedIds[item.id] && !state.memos[item.id]) return false;
+        if (state.categoryFilter !== 'all' && item.category !== state.categoryFilter) return false;
+        if (state.typeFilter !== 'all' && item.type !== state.typeFilter) return false;
+        if (state.categoryFilter === 'finance' && state.financeSubFilter !== 'all') {
+          if ((item.tag || '') !== state.financeSubFilter) return false;
+        }
+        if (state.dateFilter !== 'all' && item.date !== state.dateFilter) return false;
+        if (q) {
+          const hay = [
+            item.title,
+            item.summary,
+            item.insight,
+            item.tag,
+            item.date,
+            ...(item.sources || []).map(s => s.label)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getUniqueSortedDates(itemsList, order = 'newest') {
+      const set = new Set(itemsList.map(i => i.date));
+      const arr = Array.from(set);
+      arr.sort((a, b) => order === 'newest' ? b.localeCompare(a) : a.localeCompare(b));
+      return arr;
+    }
+
+    // =========================================================================
+    // 4. RENDERING: SIDEBARS, CONTROLS, FEED CARDS & CHART
+    // =========================================================================
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.darkMode) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    }
+
+    function renderNavigation() {
+      const totalCount = state.items.length;
+      const unreadCount = state.items.filter(i => !state.readIds[i.id]).length;
+      const savedCount = state.items.filter(i => state.savedIds[i.id] || state.memos[i.id]).length;
+
+      const views = [
+        { id: 'all', label: '전체 타임라인', icon: 'newspaper', count: totalCount },
+        { id: 'unread', label: '안 읽은 브리핑', icon: 'sparkles', count: unreadCount, highlight: unreadCount > 0 },
+        { id: 'saved', label: '북마크 · 메모함', icon: 'bookmark', count: savedCount }
+      ];
+
+      const buildViewHtml = () => views.map(v => {
+        const active = state.viewMode === v.id;
+        return `
+          <button type="button" data-view-mode="${v.id}" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${
+            active
+              ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 font-semibold'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+          }">
+            <span class="flex items-center gap-2.5 truncate">
+              <i data-lucide="${v.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}"></i>
+              <span class="truncate">${escapeHtml(v.label)}</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+              v.highlight
+                ? 'bg-indigo-600 text-white'
+                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+            }">${v.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('viewNavContainer').innerHTML = buildViewHtml();
+      document.getElementById('mobileViewNavContainer').innerHTML = buildViewHtml();
+
+      const catKeys = ['all', 'global-ai', 'engineering', 'finance', 'kr-policy'];
+      const buildCatHtml = () => catKeys.map(key => {
+        const meta = CATEGORY_META[key];
+        const count = key === 'all' ? state.items.length : state.items.filter(i => i.category === key).length;
+        const active = state.categoryFilter === key;
+        return `
+          <button type="button" data-cat-filter="${key}" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition ${
+            active
+              ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold shadow-xs'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+          }">
+            <span class="flex items-center gap-2.5 truncate">
+              <i data-lucide="${meta.icon}" class="w-4 h-4 shrink-0"></i>
+              <span class="truncate">${escapeHtml(meta.label)}</span>
+            </span>
+            <span class="text-[11px] opacity-80">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('categoryNavContainer').innerHTML = buildCatHtml();
+      document.getElementById('mobileCategoryContainer').innerHTML = buildCatHtml();
+
+      const allDates = getUniqueSortedDates(state.items, 'newest');
+      const buildDateHtml = () => {
+        const allActive = state.dateFilter === 'all';
+        let html = `
+          <button type="button" data-date-filter="all" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium transition ${
+            allActive
+              ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 font-semibold'
+              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+          }">
+            <span>전체 날짜 타임라인</span>
+            <span class="text-[11px]">${allDates.length}일</span>
+          </button>
+        `;
+        html += allDates.map((d, idx) => {
+          const dayItems = state.items.filter(i => i.date === d);
+          const dayUnread = dayItems.filter(i => !state.readIds[i.id]).length;
+          const active = state.dateFilter === d;
+          return `
+            <button type="button" data-date-filter="${d}" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition ${
+              active
+                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 font-semibold'
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+            }">
+              <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full ${dayUnread > 0 ? 'bg-indigo-500' : 'bg-slate-300 dark:bg-slate-700'}"></span>
+                <span>${escapeHtml(formatShortDate(d))}</span>
+                ${idx === 0 ? '<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">최신</span>' : ''}
+              </span>
+              <span class="text-[11px] text-slate-400">${dayItems.length}건</span>
+            </button>
+          `;
+        }).join('');
+        return html;
+      };
+
+      document.getElementById('dateJumpContainer').innerHTML = buildDateHtml();
+      document.getElementById('mobileDateContainer').innerHTML = buildDateHtml();
+
+      const hasActiveFilter = state.viewMode !== 'all' || state.categoryFilter !== 'all' || state.typeFilter !== 'all' || state.dateFilter !== 'all' || state.searchQuery.trim() !== '';
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasActiveFilter);
+    }
+
+    function renderToolbarAndSubFilters() {
+      // Type buttons
+      document.querySelectorAll('.type-filter-btn').forEach(btn => {
+        const val = btn.getAttribute('data-type-filter');
+        const active = state.typeFilter === val;
+        btn.className = `type-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active
+            ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+        }`;
+      });
+
+      document.getElementById('sortOrderLabel').textContent = state.sortOrder === 'newest' ? '최신 날짜순' : '과거 날짜순';
+      document.getElementById('densityLabel').textContent = state.compactMode ? '컴팩트형' : '상세형';
+
+      // Finance sub-filter or active filter chips
+      const subRow = document.getElementById('subFilterRow');
+      const chips = [];
+
+      if (state.categoryFilter === 'finance') {
+        const assets = ['all', '주식', '채권·금리', '가상화폐'];
+        const assetHtml = assets.map(a => {
+          const active = state.financeSubFilter === a;
+          const label = a === 'all' ? '금융 전체' : a;
+          return `<button type="button" data-finance-sub="${escapeHtml(a)}" class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${
+            active
+              ? 'bg-emerald-600 text-white'
+              : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-100'
+          }">${escapeHtml(label)}</button>`;
+        }).join('');
+        chips.push(`<div class="flex items-center gap-1.5 flex-wrap"><span class="text-[11px] font-semibold text-slate-400 mr-1">자산군 필터:</span>${assetHtml}</div>`);
+      }
+
+      if (state.dateFilter !== 'all') {
+        chips.push(`
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            날짜: ${escapeHtml(formatShortDate(state.dateFilter))}
+            <button type="button" data-clear-chip="date" class="hover:text-indigo-900 ml-0.5">×</button>
+          </span>
+        `);
+      }
+
+      if (chips.length > 0) {
+        subRow.innerHTML = chips.join('');
+        subRow.classList.remove('hidden');
+      } else {
+        subRow.innerHTML = '';
+        subRow.classList.add('hidden');
+      }
+    }
+
+    function renderFeedStream() {
+      const filtered = getFilteredItems();
+      const totalUnread = state.items.filter(i => !state.readIds[i.id]).length;
+      document.getElementById('feedStatusText').textContent = `조건에 맞는 브리핑 ${filtered.length}개 표시 중 (전체 ${state.items.length}개)`;
+      document.getElementById('unreadCountSummary').textContent = totalUnread > 0 ? `읽지 않은 새 소식 ${totalUnread}개` : '모든 브리핑을 확인했습니다';
+
+      const container = document.getElementById('feedContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+              <i data-lucide="inbox" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">조건에 일치하는 브리핑 카드가 없습니다</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">검색어나 카테고리·읽음 필터를 초기화하거나 새 브리핑을 추가해 보세요.</p>
+            <button type="button" id="emptyResetBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              전체 타임라인 보기
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const dates = getUniqueSortedDates(filtered, state.sortOrder);
+      const newestOverallDate = getUniqueSortedDates(state.items, 'newest')[0];
+
+      const groupsHtml = dates.map(dateStr => {
+        const dayCards = filtered.filter(i => i.date === dateStr);
+        const dayUnreadCount = dayCards.filter(i => !state.readIds[i.id]).length;
+        const isLatestDay = dateStr === newestOverallDate;
+
+        const cardsHtml = dayCards.map(item => {
+          const catMeta = CATEGORY_META[item.category] || CATEGORY_META['global-ai'];
+          const isRead = Boolean(state.readIds[item.id]);
+          const isSaved = Boolean(state.savedIds[item.id]);
+          const memoText = state.memos[item.id] || '';
+          const isMemoOpen = state.openMemoId === item.id;
+          const isPaper = item.type === 'paper';
+
+          const insightLabel = item.category === 'engineering' ? '엔지니어링 실무 인사이트' : '시장 · 투자 인사이트';
+          const insightBoxClass = item.category === 'engineering'
+            ? 'bg-amber-50/80 border-amber-300 text-amber-950 dark:bg-amber-950/30 dark:border-amber-700 dark:text-amber-200'
+            : 'bg-emerald-50/80 border-emerald-300 text-emerald-950 dark:bg-emerald-950/30 dark:border-emerald-700 dark:text-emerald-200';
+
+          const sourcesHtml = (item.sources || []).map(src => `
+            <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950/80 dark:text-slate-300 dark:hover:text-indigo-300 transition">
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>${escapeHtml(src.label)}</span>
+            </a>
+          `).join('');
+
+          return `
+            <article class="feed-card-enter bg-white dark:bg-slate-900 rounded-2xl border transition shadow-xs hover:shadow-md ${
+              isRead
+                ? 'border-slate-200/75 dark:border-slate-800/90 opacity-90'
+                : 'border-indigo-200/90 dark:border-indigo-900/80 ring-1 ring-indigo-500/10'
+            } p-4 sm:p-5 space-y-3">
+              <!-- Card Top Metadata -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${!isRead ? '<span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 shrink-0" title="읽지 않음"></span>' : ''}
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${catMeta.badgeClass}">
+                    ${escapeHtml(catMeta.shortLabel)}
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                    isPaper
+                      ? 'bg-violet-100 text-violet-800 dark:bg-violet-950/80 dark:text-violet-300'
+                      : 'bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300'
+                  }">
+                    ${isPaper ? '논문·연구' : '뉴스·동향'}
+                  </span>
+                  ${item.tag ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">#${escapeHtml(item.tag)}</span>` : ''}
+                </div>
+                <span class="text-[11px] text-slate-400 font-medium">${escapeHtml(item.date)}</span>
+              </div>
+
+              <!-- Headline -->
+              <h3 class="text-sm sm:text-base font-bold leading-snug ${isRead ? 'text-slate-700 dark:text-slate-200' : 'text-slate-900 dark:text-white'}">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <!-- Summary Body -->
+              <p class="${state.compactMode ? 'hidden' : 'block'} text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${escapeHtml(item.summary)}
+              </p>
+
+              <!-- Engineering / Finance Insight Callout -->
+              ${(!state.compactMode && item.insight) ? `
+                <div class="border-l-4 rounded-r-xl px-3.5 py-2.5 text-xs leading-relaxed ${insightBoxClass}">
+                  <span class="font-bold mr-1.5">[${escapeHtml(insightLabel)}]</span>${escapeHtml(item.insight)}
+                </div>
+              ` : ''}
+
+              <!-- Saved Personal Memo Display -->
+              ${(memoText && !isMemoOpen) ? `
+                <div class="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/50 px-3.5 py-2 text-xs text-indigo-950 dark:text-indigo-200 flex items-start justify-between gap-2">
+                  <div><span class="font-bold mr-1.5">내 메모:</span>${escapeHtml(memoText)}</div>
+                  <button type="button" data-action="toggle-memo" data-id="${escapeHtml(item.id)}" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 shrink-0 hover:underline">수정</button>
+                </div>
+              ` : ''}
+
+              <!-- Inline Memo Editor -->
+              ${isMemoOpen ? `
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 space-y-2">
+                  <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">개인 인사이트 · 현업 적용 메모</label>
+                  <textarea id="memoInput-${escapeHtml(item.id)}" rows="2" placeholder="현업 엔지니어링 적용 아이디어나 투자 판단 메모를 남겨보세요..." class="w-full p-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(memoText)}</textarea>
+                  <div class="flex justify-end gap-1.5">
+                    <button type="button" data-action="cancel-memo" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">취소</button>
+                    <button type="button" data-action="save-memo" data-id="${escapeHtml(item.id)}" class="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700">메모 저장</button>
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Card Footer: Source Links & SNS Action Buttons -->
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${sourcesHtml}
+                </div>
+
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="toggle-read" data-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition ${
+                    isRead
+                      ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40'
+                      : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+                  }" title="읽음 상태 전환">
+                    <i data-lucide="${isRead ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
+                    <span>${isRead ? '읽음' : '읽음 표시'}</span>
+                  </button>
+
+                  <button type="button" data-action="toggle-save" data-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition ${
+                    isSaved
+                      ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 font-semibold'
+                      : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+                  }" title="북마크 보관">
+                    <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                    <span>${isSaved ? '북마크됨' : '북마크'}</span>
+                  </button>
+
+                  <button type="button" data-action="toggle-memo" data-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition" title="메모 작성">
+                    <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">메모</span>
+                  </button>
+
+                  <button type="button" data-action="copy-card" data-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition" title="브리핑 복사">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+
+                  ${item.isCustom ? `
+                    <button type="button" data-action="delete-card" data-id="${escapeHtml(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-medium ${
+                      state.confirmDeleteId === item.id
+                        ? 'bg-rose-600 text-white'
+                        : 'text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40'
+                    } transition">
+                      ${state.confirmDeleteId === item.id ? '삭제 확인' : '삭제'}
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section id="date-section-${escapeHtml(dateStr)}" class="space-y-3">
+            <!-- Sticky SNS Timeline Date Divider -->
+            <div class="sticky top-16 z-20 py-2 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-xs flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800/80">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${isLatestDay ? 'bg-indigo-600 ring-4 ring-indigo-500/20' : 'bg-slate-400 dark:bg-slate-600'}"></span>
+                <h2 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${escapeHtml(formatKoreanDateHeader(dateStr))}</h2>
+                ${isLatestDay ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white">LATEST FEED</span>' : ''}
+                <span class="text-xs text-slate-400">${dayCards.length}개 항목</span>
+              </div>
+              <button type="button" data-action="mark-day-read" data-date="${escapeHtml(dateStr)}" class="text-xs font-medium ${
+                dayUnreadCount > 0 ? 'text-indigo-600 dark:text-indigo-400 hover:underline' : 'text-slate-400'
+              }">
+                ${dayUnreadCount > 0 ? `이 날짜 읽음 처리 (${dayUnreadCount})` : '읽음 완료 ✓'}
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      container.innerHTML = groupsHtml;
+    }
+
+    function renderTrendChart() {
+      if (typeof Chart === 'undefined') return;
+      const canvas = document.getElementById('feedTrendChart');
+      if (!canvas) return;
+
+      const datesAsc = getUniqueSortedDates(state.items, 'oldest').slice(-7);
+      document.getElementById('chartTotalBadge').textContent = `${datesAsc.length}일 누적 · ${state.items.length}건`;
+
+      const labels = datesAsc.map(d => {
+        const p = d.split('-');
+        return p.length === 3 ? `${parseInt(p[1], 10)}/${parseInt(p[2], 10)}` : d;
+      });
+
+      const datasets = [
+        {
+          label: '해외 AI',
+          data: datesAsc.map(d => state.items.filter(i => i.date === d && i.category === 'global-ai').length),
+          backgroundColor: '#6366f1',
+          borderRadius: 4
+        },
+        {
+          label: '엔지니어링',
+          data: datesAsc.map(d => state.items.filter(i => i.date === d && i.category === 'engineering').length),
+          backgroundColor: '#f59e0b',
+          borderRadius: 4
+        },
+        {
+          label: '금융·경제',
+          data: datesAsc.map(d => state.items.filter(i => i.date === d && i.category === 'finance').length),
+          backgroundColor: '#10b981',
+          borderRadius: 4
+        },
+        {
+          label: '국내 법·규제',
+          data: datesAsc.map(d => state.items.filter(i => i.date === d && i.category === 'kr-policy').length),
+          backgroundColor: '#f43f5e',
+          borderRadius: 4
+        }
+      ];
+
+      const tickColor = state.darkMode ? '#94a3b8' : '#64748b';
+      const gridColor = state.darkMode ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)';
+
+      if (trendChartInstance) {
+        trendChartInstance.data.labels = labels;
+        trendChartInstance.data.datasets = datasets;
+        trendChartInstance.options.scales.x.ticks.color = tickColor;
+        trendChartInstance.options.scales.y.ticks.color = tickColor;
+        trendChartInstance.options.scales.y.grid.color = gridColor;
+        trendChartInstance.options.plugins.legend.labels.color = tickColor;
+        trendChartInstance.update();
+        return;
+      }
+
+      trendChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 10, boxHeight: 10, font: { size: 10 }, color: tickColor }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: tickColor, font: { size: 10 } }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              ticks: { stepSize: 2, color: tickColor, font: { size: 10 } },
+              grid: { color: gridColor }
+            }
+          }
+        }
+      });
+    }
+
+    function renderMobileBottomNav() {
+      const savedTotal = state.items.filter(i => state.savedIds[i.id] || state.memos[i.id]).length;
+      const badge = document.getElementById('mobileSavedBadge');
+      if (badge) badge.classList.toggle('hidden', savedTotal === 0);
+
+      let activeTab = 'all';
+      if (state.viewMode === 'saved') activeTab = 'saved';
+      else if (state.typeFilter === 'paper' && state.categoryFilter === 'all') activeTab = 'paper';
+      else if (state.categoryFilter === 'engineering') activeTab = 'engineering';
+      else if (state.categoryFilter === 'finance') activeTab = 'finance';
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const tab = btn.getAttribute('data-mobile-tab');
+        const isAct = tab === activeTab;
+        btn.className = `mobile-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold transition ${
+          isAct
+            ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/60'
+            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+        }`;
+      });
+
+      const syncBadge = document.getElementById('syncStatusBadge');
+      if (syncBadge) syncBadge.textContent = state.lastSyncLabel;
+    }
+
+    async function syncRemoteFeedJson(urlToFetch, silent = false) {
+      const targetUrl = (urlToFetch || '').trim();
+      if (!targetUrl) {
+        if (!silent) showToast('연동 설정에서 GitHub Pages의 feed.json(https://) 주소를 입력해 주세요.', 'rose');
+        return;
+      }
+      if (!/^https:\/\//i.test(targetUrl)) {
+        if (!silent) showToast('보안을 위해 https:// 로 시작하는 공개 feed.json 주소만 지원합니다.', 'rose');
+        return;
+      }
+      try {
+        const res = await fetch(targetUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const incoming = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        if (incoming.length === 0) throw new Error('피드 항목이 비어 있습니다');
+
+        const customOnly = state.items.filter(i => i.isCustom);
+        const seenIds = new Set(customOnly.map(i => i.id));
+        const mergedRemote = incoming.filter(item => item && item.id && item.title && !seenIds.has(item.id));
+        mergedRemote.forEach(item => seenIds.add(item.id));
+        const fallbackRest = INITIAL_FEED_ITEMS.filter(item => !seenIds.has(item.id));
+
+        state.items = [...customOnly, ...mergedRemote, ...fallbackRest];
+        state.lastSyncLabel = '동기화 완료';
+        renderAll();
+        if (!silent) showToast(`원격 feed.json에서 ${incoming.length}건의 브리핑을 동기화했습니다.`, 'emerald');
+      } catch (err) {
+        state.lastSyncLabel = '동기화 실패';
+        renderAll();
+        if (!silent) showToast('원격 feed.json을 불러오지 못했습니다. URL 또는 공개 여부를 확인해 주세요.', 'rose');
+      }
+    }
+
+    async function syncGistState(direction) {
+      const gistId = state.gistId.trim();
+      const token = state.gistToken.trim();
+      const fb = document.getElementById('syncModalFeedback');
+      const setFb = (msg) => {
+        if (!fb) return;
+        fb.textContent = msg;
+        fb.classList.remove('hidden');
+      };
+      if (!gistId) {
+        setFb('GitHub Gist ID를 먼저 입력해 주세요.');
+        return;
+      }
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      try {
+        if (direction === 'pull') {
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers });
+          if (!res.ok) throw new Error('Gist 조회 실패');
+          const gist = await res.json();
+          const fileObj = gist.files && gist.files['pulsefeed_state.json'];
+          if (!fileObj || !fileObj.content) throw new Error('pulsefeed_state.json 파일이 없습니다');
+          const parsed = JSON.parse(fileObj.content);
+          state.readIds = { ...state.readIds, ...(parsed.readIds || {}) };
+          state.savedIds = { ...state.savedIds, ...(parsed.savedIds || {}) };
+          state.memos = { ...state.memos, ...(parsed.memos || {}) };
+          savePersistedState();
+          renderAll();
+          setFb('Gist에서 읽음·북마크·메모 상태를 불러왔습니다.');
+          showToast('Gist 동기화(가져오기) 완료!', 'emerald');
+        } else {
+          if (!token) {
+            setFb('Gist에 저장하려면 gist 권한이 있는 GitHub Token이 필요합니다.');
+            return;
+          }
+          const payload = {
+            updatedAt: new Date().toISOString(),
+            readIds: state.readIds,
+            savedIds: state.savedIds,
+            memos: state.memos,
+            customItems: state.items.filter(i => i.isCustom)
+          };
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+            method: 'PATCH',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              files: {
+                'pulsefeed_state.json': { content: JSON.stringify(payload, null, 2) }
+              }
+            })
+          });
+          if (!res.ok) throw new Error('Gist 저장 실패');
+          setFb('현재 읽음·북마크·메모를 Gist에 백업했습니다.');
+          showToast('Gist 백업 완료!', 'emerald');
+        }
+      } catch (err) {
+        setFb('Gist 통신 중 오류가 발생했습니다. Gist ID와 Token 권한을 확인해 주세요.');
+      }
+    }
+
+    
+    async function loadRepoFeedJsonOnStartup() {
+      if (state.remoteFeedUrl) {
+        await syncRemoteFeedJson(state.remoteFeedUrl, true);
+        return;
+      }
+      if (!/^https?:$/i.test(window.location.protocol)) return;
+      try {
+        const res = await fetch('./data/feed.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const incoming = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        if (incoming.length > 0) {
+          const customOnly = state.items.filter(i => i.isCustom);
+          const seen = new Set(customOnly.map(i => i.id));
+          const remoteItems = incoming.filter(item => item && item.id && item.title && !seen.has(item.id));
+          state.items = [...customOnly, ...remoteItems];
+          state.lastSyncLabel = '자동 동기화됨';
+          renderAll();
+        }
+      } catch (e) {
+        // Fallback to embedded items silently
+      }
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderNavigation();
+      renderToolbarAndSubFilters();
+      renderFeedStream();
+      renderTrendChart();
+      renderMobileBottomNav();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 5. SMART GEMINI BRIEFING MARKDOWN PARSER
+    // =========================================================================
+    function parseBriefingMarkdown(rawText, dateStr) {
+      const lines = String(rawText || '').split(/\r?\n/);
+      let currentCategory = 'global-ai';
+      let currentForcePaper = false;
+      const parsedCards = [];
+      let activeCard = null;
+
+      const commitActive = () => {
+        if (!activeCard || !activeCard.title) return;
+        let body = activeCard.bodyLines.join(' ').replace(/\s+/g, ' ').trim();
+
+        // Extract markdown links [Label](https://...)
+        const sources = [];
+        const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+        let match;
+        while ((match = linkRegex.exec(body)) !== null) {
+          sources.push({ label: match[1].trim(), url: match[2].trim() });
+        }
+
+        // Clean trailing "(출처: ...)" or "(논문: ...)"
+        body = body.replace(/\((?:출처|논문)\s*:[^)]*\)\s*$/g, '').trim();
+        body = body.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1').trim();
+
+        // Detect bracket tag in title e.g. [논문·물리 시뮬레이션] or [주식]
+        let cleanTitle = activeCard.title.replace(/\*\*/g, '').trim();
+        let detectedTag = activeCard.defaultTag || '';
+        let detectedType = activeCard.type;
+
+        const bracketMatch = cleanTitle.match(/^\[([^\]]+)\]\s*(.+)$/);
+        if (bracketMatch) {
+          const rawBracket = bracketMatch[1].trim();
+          cleanTitle = bracketMatch[2].trim();
+          if (rawBracket.includes('논문') || rawBracket.includes('연구')) {
+            detectedType = 'paper';
+          }
+          detectedTag = rawBracket.replace(/^(뉴스|논문)\s*[·•/|-]?\s*/, '').trim() || rawBracket;
+        }
+
+        if (activeCard.category === 'finance' && !['주식', '채권·금리', '가상화폐'].includes(detectedTag)) {
+          if (/채권|국채|금리|스프레드|신용/.test(cleanTitle + ' ' + body)) detectedTag = '채권·금리';
+          else if (/비트코인|크립토|가상화폐|암호화폐|스테이블코인|이더리움|BTC/.test(cleanTitle + ' ' + body)) detectedTag = '가상화폐';
+          else detectedTag = '주식';
+        }
+
+        parsedCards.push({
+          id: `custom-${dateStr.replace(/-/g, '')}-${Date.now()}-${parsedCards.length}`,
+          date: dateStr,
+          category: activeCard.category,
+          type: detectedType,
+          tag: detectedTag || (detectedType === 'paper' ? '최신 논문' : '주요 브리핑'),
+          title: cleanTitle,
+          summary: body || cleanTitle,
+          insight: '',
+          sources: sources.length > 0 ? sources : [],
+          isCustom: true
+        });
+        activeCard = null;
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        // Section Heading Detection
+        if (/^#{1,4}\s+/.test(line) || /^\*\*(?:주목할 만한|해외 주요|AI\s*[×x])/i.test(line)) {
+          commitActive();
+          if (/엔지니어링|제조|계측|시뮬레이션|로봇/.test(line)) {
+            currentCategory = 'engineering';
+            currentForcePaper = false;
+          } else if (/주식|채권|가상화폐|금융|경제/.test(line)) {
+            currentCategory = 'finance';
+            currentForcePaper = false;
+          } else if (/국내.*(?:법|제도|규제)/.test(line)) {
+            currentCategory = 'kr-policy';
+            currentForcePaper = false;
+          } else if (/논문|연구/.test(line) && !/뉴스/.test(line)) {
+            currentForcePaper = true;
+          } else {
+            currentCategory = 'global-ai';
+            currentForcePaper = false;
+          }
+          continue;
+        }
+
+        // Domestic inline note detection
+        if (/^\*\(국내 AI 법/.test(line)) {
+          commitActive();
+          const cleaned = line.replace(/^\*\(|\)\*$/g, '').trim();
+          if (!/확인되지 않았습니다|없었으며/.test(cleaned)) {
+            activeCard = {
+              title: '국내 AI 법·제도·규제 업데이트',
+              category: 'kr-policy',
+              type: 'news',
+              defaultTag: '국내 법·제도',
+              bodyLines: [cleaned]
+            };
+            commitActive();
+          }
+          continue;
+        }
+
+        // Numbered item: "1. **Headline**" or Bullet item: "- **Paper Title**: desc"
+        const numMatch = line.match(/^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$/);
+        const bulletBoldMatch = line.match(/^[-•*]\s+\*\*(.+?)\*\*\s*[:：-]?\s*(.*)$/);
+        const plainNumMatch = line.match(/^\d+\.\s+(.+)$/);
+
+        if (numMatch) {
+          commitActive();
+          activeCard = {
+            title: numMatch[1].trim(),
+            category: currentCategory,
+            type: currentForcePaper ? 'paper' : 'news',
+            bodyLines: numMatch[2] ? [numMatch[2].trim()] : []
+          };
+        } else if (bulletBoldMatch) {
+          commitActive();
+          activeCard = {
+            title: bulletBoldMatch[1].trim(),
+            category: currentCategory,
+            type: currentForcePaper || /논문|arXiv|Bench/i.test(line) ? 'paper' : 'news',
+            bodyLines: bulletBoldMatch[2] ? [bulletBoldMatch[2].trim()] : []
+          };
+        } else if (plainNumMatch && !activeCard) {
+          activeCard = {
+            title: plainNumMatch[1].trim(),
+            category: currentCategory,
+            type: currentForcePaper ? 'paper' : 'news',
+            bodyLines: []
+          };
+        } else if (activeCard) {
+          activeCard.bodyLines.push(line);
+        }
+      }
+      commitActive();
+
+      // Fallback if plain unstructured paragraph pasted
+      if (parsedCards.length === 0 && rawText.trim()) {
+        const firstLine = rawText.trim().split(/\r?\n/)[0].slice(0, 90);
+        parsedCards.push({
+          id: `custom-${dateStr.replace(/-/g, '')}-${Date.now()}-0`,
+          date: dateStr,
+          category: 'global-ai',
+          type: 'news',
+          tag: '직접 등록',
+          title: firstLine,
+          summary: rawText.trim(),
+          insight: '',
+          sources: [],
+          isCustom: true
+        });
+      }
+
+      return parsedCards;
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & INTERACTIONS
+    // =========================================================================
+    function bindEvents() {
+      // Search Inputs (Desktop & Mobile synced)
+      const searchInput = document.getElementById('searchInput');
+      const mobileSearchInput = document.getElementById('mobileSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      const handleSearch = (val) => {
+        state.searchQuery = val;
+        if (searchInput.value !== val) searchInput.value = val;
+        if (mobileSearchInput.value !== val) mobileSearchInput.value = val;
+        clearSearchBtn.classList.toggle('hidden', !val.trim());
+        renderAll();
+      };
+
+      searchInput.addEventListener('input', e => handleSearch(e.target.value));
+      mobileSearchInput.addEventListener('input', e => handleSearch(e.target.value));
+      clearSearchBtn.addEventListener('click', () => handleSearch(''));
+
+      // Theme Toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        savePersistedState();
+        renderAll();
+      });
+
+      // Delegated Navigation Clicks (Desktop & Mobile Drawers)
+      const handleNavDelegation = (e, closeDrawer = false) => {
+        const viewBtn = e.target.closest('[data-view-mode]');
+        if (viewBtn) {
+          state.viewMode = viewBtn.getAttribute('data-view-mode');
+          if (closeDrawer) toggleMobileDrawer(false);
+          renderAll();
+          return;
+        }
+        const catBtn = e.target.closest('[data-cat-filter]');
+        if (catBtn) {
+          state.categoryFilter = catBtn.getAttribute('data-cat-filter');
+          if (state.categoryFilter !== 'finance') state.financeSubFilter = 'all';
+          if (closeDrawer) toggleMobileDrawer(false);
+          renderAll();
+          return;
+        }
+        const dateBtn = e.target.closest('[data-date-filter]');
+        if (dateBtn) {
+          state.dateFilter = dateBtn.getAttribute('data-date-filter');
+          if (closeDrawer) toggleMobileDrawer(false);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      document.getElementById('leftSidebar').addEventListener('click', e => handleNavDelegation(e, false));
+      document.getElementById('mobileDrawerModal').addEventListener('click', e => handleNavDelegation(e, true));
+
+      // Reset Filters
+      const resetAllFilters = () => {
+        state.viewMode = 'all';
+        state.categoryFilter = 'all';
+        state.typeFilter = 'all';
+        state.financeSubFilter = 'all';
+        state.dateFilter = 'all';
+        handleSearch('');
+      };
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+
+      // Toolbar Controls
+      document.querySelectorAll('.type-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.typeFilter = btn.getAttribute('data-type-filter');
+          renderAll();
+        });
+      });
+
+      document.getElementById('sortOrderBtn').addEventListener('click', () => {
+        state.sortOrder = state.sortOrder === 'newest' ? 'oldest' : 'newest';
+        renderAll();
+      });
+
+      document.getElementById('densityToggleBtn').addEventListener('click', () => {
+        state.compactMode = !state.compactMode;
+        savePersistedState();
+        renderAll();
+      });
+
+      document.getElementById('markVisibleReadBtn').addEventListener('click', () => {
+        const visible = getFilteredItems();
+        visible.forEach(item => { state.readIds[item.id] = true; });
+        savePersistedState();
+        renderAll();
+        showToast(`현재 화면의 브리핑 ${visible.length}개를 읽음 처리했습니다.`, 'emerald');
+      });
+
+      // Sub-filter Row Delegation
+      document.getElementById('subFilterRow').addEventListener('click', e => {
+        const finBtn = e.target.closest('[data-finance-sub]');
+        if (finBtn) {
+          state.financeSubFilter = finBtn.getAttribute('data-finance-sub');
+          renderAll();
+          return;
+        }
+        const clearChip = e.target.closest('[data-clear-chip]');
+        if (clearChip && clearChip.getAttribute('data-clear-chip') === 'date') {
+          state.dateFilter = 'all';
+          renderAll();
+        }
+      });
+
+      // Feed Card Actions Delegation
+      document.getElementById('feedContainer').addEventListener('click', e => {
+        if (e.target.id === 'emptyResetBtn') {
+          resetAllFilters();
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (!actionBtn) return;
+
+        const action = actionBtn.getAttribute('data-action');
+        const id = actionBtn.getAttribute('data-id');
+
+        if (action === 'mark-day-read') {
+          const d = actionBtn.getAttribute('data-date');
+          state.items.filter(i => i.date === d).forEach(i => { state.readIds[i.id] = true; });
+          savePersistedState();
+          renderAll();
+          showToast(`${formatShortDate(d)} 브리핑을 모두 읽음 처리했습니다.`, 'emerald');
+          return;
+        }
+
+        const item = state.items.find(i => i.id === id);
+        if (!item) return;
+
+        if (action === 'toggle-read') {
+          if (state.readIds[id]) delete state.readIds[id];
+          else state.readIds[id] = true;
+          savePersistedState();
+          renderAll();
+        } else if (action === 'toggle-save') {
+          if (state.savedIds[id]) {
+            delete state.savedIds[id];
+            showToast('북마크를 해제했습니다.');
+          } else {
+            state.savedIds[id] = true;
+            showToast('북마크 보관함에 저장했습니다.', 'emerald');
+          }
+          savePersistedState();
+          renderAll();
+        } else if (action === 'toggle-memo') {
+          state.openMemoId = state.openMemoId === id ? null : id;
+          renderAll();
+        } else if (action === 'cancel-memo') {
+          state.openMemoId = null;
+          renderAll();
+        } else if (action === 'save-memo') {
+          const input = document.getElementById(`memoInput-${id}`);
+          const val = input ? input.value.trim() : '';
+          if (val) {
+            state.memos[id] = val;
+            showToast('개인 인사이트 메모를 저장했습니다.', 'emerald');
+          } else {
+            delete state.memos[id];
+            showToast('메모를 삭제했습니다.');
+          }
+          state.openMemoId = null;
+          savePersistedState();
+          renderAll();
+        } else if (action === 'copy-card') {
+          const urls = (item.sources || []).map(s => `${s.label}: ${s.url}`).join(' | ');
+          const clip = `[${item.date}] ${item.title}\n${item.summary}${item.insight ? '\n• 인사이트: ' + item.insight : ''}${urls ? '\n• 출처: ' + urls : ''}`;
+          copyTextSafe(clip);
+        } else if (action === 'delete-card') {
+          if (state.confirmDeleteId === id) {
+            state.items = state.items.filter(i => i.id !== id);
+            state.confirmDeleteId = null;
+            savePersistedState();
+            renderAll();
+            showToast('브리핑 카드를 삭제했습니다.');
+          } else {
+            state.confirmDeleteId = id;
+            renderAll();
+            setTimeout(() => {
+              if (state.confirmDeleteId === id) {
+                state.confirmDeleteId = null;
+                renderAll();
+              }
+            }, 3000);
+          }
+        }
+      });
+
+      // Mobile Drawer Open/Close
+      const toggleMobileDrawer = (open) => {
+        const modal = document.getElementById('mobileDrawerModal');
+        modal.classList.toggle('hidden', !open);
+      };
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => toggleMobileDrawer(true));
+      document.getElementById('closeMobileDrawerBtn').addEventListener('click', () => toggleMobileDrawer(false));
+      document.getElementById('mobileDrawerBackdrop').addEventListener('click', () => toggleMobileDrawer(false));
+
+      // Import Briefing Modal Open/Close & Tabs
+      const importModal = document.getElementById('importModal');
+      const toggleImportModal = (open) => {
+        importModal.classList.toggle('hidden', !open);
+        importModal.classList.toggle('flex', open);
+      };
+      document.getElementById('openImportModalBtn').addEventListener('click', () => toggleImportModal(true));
+      document.getElementById('closeImportModalBtn').addEventListener('click', () => toggleImportModal(false));
+      document.getElementById('importModalBackdrop').addEventListener('click', () => toggleImportModal(false));
+
+      const tabBulkBtn = document.getElementById('tabBulkParseBtn');
+      const tabSingleBtn = document.getElementById('tabSingleAddBtn');
+      const panelBulk = document.getElementById('panelBulkParse');
+      const panelSingle = document.getElementById('panelSingleAdd');
+
+      const switchModalTab = (mode) => {
+        const isBulk = mode === 'bulk';
+        panelBulk.classList.toggle('hidden', !isBulk);
+        panelSingle.classList.toggle('hidden', isBulk);
+        tabBulkBtn.className = isBulk
+          ? 'pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400'
+          : 'pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400';
+        tabSingleBtn.className = !isBulk
+          ? 'pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400'
+          : 'pb-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400';
+      };
+      tabBulkBtn.addEventListener('click', () => switchModalTab('bulk'));
+      tabSingleBtn.addEventListener('click', () => switchModalTab('single'));
+
+      // Fill Sample Format Button
+      document.getElementById('fillSampleBriefingBtn').addEventListener('click', () => {
+        document.getElementById('bulkBriefingText').value =
+`### 1. 해외 주요 기술·AI 뉴스 및 핵심 연구 논문
+1. **앤트로픽·구글, 차세대 에이전트 코드 검증 표준 공동 제안**
+   자율 코딩 에이전트가 생성한 변경 사항을 배포 전 샌드박스에서 형식 검증하는 개방형 프로토콜 초안이 공개되었습니다. 대규모 엔터프라이즈 환경에서 AI 코드 도입의 최대 병목이던 보안 감사 시간을 단축하는 계기가 됩니다. (출처: [Google Blog](https://blog.google/))
+
+### 2. AI × 전통 엔지니어링 접목 신기술 및 실무 인사이트
+1. **[논문·공정 시뮬레이션] 열유체 디지털 트윈의 경계조건 오차를 실시간 보정하는 하이브리드 솔버**
+   센서 계측값과 CFD 대리 모델 사이의 압력·온도 잔차를 실시간 보정해 열교환기 이상 징후 탐지 속도를 8배 높였습니다. 현장 엔지니어의 센서 배치 설계와 AI 고속 추론이 결합된 대표적 상생 사례입니다. (논문: [arXiv](https://arxiv.org/))
+
+### 3. 주식·채권·가상화폐 등 금융·경제 분야의 AI 영향 동향
+1. **[채권·금리] AI 데이터센터 전력 장기구매계약(PPA) 유동화 채권 발행 확대**
+   북미 유틸리티 기업들이 데이터센터 전력 공급 계약을 담보로 한 설비 자금 조달을 늘리면서 기술·인프라 채권 시장의 새로운 자산군으로 부상하고 있습니다. (출처: [Nasdaq](https://www.nasdaq.com/))`;
+      });
+
+      // Submit Bulk Markdown Parse
+      document.getElementById('submitBulkParseBtn').addEventListener('click', () => {
+        const raw = document.getElementById('bulkBriefingText').value;
+        const dateVal = document.getElementById('bulkBriefingDate').value || '2026-12-26';
+        if (!raw.trim()) {
+          showToast('붙여넣을 브리핑 텍스트를 입력해 주세요.', 'rose');
+          return;
+        }
+        const newCards = parseBriefingMarkdown(raw, dateVal);
+        state.items = [...newCards, ...state.items];
+        state.sortOrder = 'newest';
+        state.dateFilter = 'all';
+        state.viewMode = 'all';
+        document.getElementById('bulkBriefingText').value = '';
+        savePersistedState();
+        toggleImportModal(false);
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`${formatShortDate(dateVal)} 브리핑 ${newCards.length}건을 타임라인 최상단에 등록했습니다!`, 'emerald');
+      });
+
+      // Submit Single Item Add
+      document.getElementById('submitSingleAddBtn').addEventListener('click', () => {
+        const title = document.getElementById('singleTitle').value.trim();
+        const summary = document.getElementById('singleSummary').value.trim();
+        if (!title || !summary) {
+          showToast('헤드라인 제목과 핵심 요약을 입력해 주세요.', 'rose');
+          return;
+        }
+        const dateVal = document.getElementById('singleDate').value || '2026-12-26';
+        const category = document.getElementById('singleCategory').value;
+        const type = document.getElementById('singleType').value;
+        const tag = document.getElementById('singleTag').value.trim() || (type === 'paper' ? '연구 논문' : '주요 소식');
+        const insight = document.getElementById('singleInsight').value.trim();
+        const srcName = document.getElementById('singleSourceName').value.trim() || '원문 링크';
+        const srcUrl = document.getElementById('singleSourceUrl').value.trim();
+
+        const newCard = {
+          id: `custom-${dateVal.replace(/-/g, '')}-${Date.now()}`,
+          date: dateVal,
+          category,
+          type,
+          tag,
+          title,
+          summary,
+          insight,
+          sources: srcUrl ? [{ label: srcName, url: srcUrl }] : [],
+          isCustom: true
+        };
+
+        state.items = [newCard, ...state.items];
+        state.sortOrder = 'newest';
+        document.getElementById('singleTitle').value = '';
+        document.getElementById('singleSummary').value = '';
+        document.getElementById('singleInsight').value = '';
+        document.getElementById('singleSourceUrl').value = '';
+        savePersistedState();
+        toggleImportModal(false);
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('새 브리핑 카드를 타임라인에 추가했습니다.', 'emerald');
+      });
+
+      // Mobile Fixed Bottom Tab Bar
+      document.getElementById('mobileBottomNav').addEventListener('click', e => {
+        const tabBtn = e.target.closest('[data-mobile-tab]');
+        if (!tabBtn) return;
+        const tab = tabBtn.getAttribute('data-mobile-tab');
+        if (tab === 'all') {
+          state.viewMode = 'all';
+          state.categoryFilter = 'all';
+          state.typeFilter = 'all';
+        } else if (tab === 'engineering') {
+          state.viewMode = 'all';
+          state.categoryFilter = 'engineering';
+          state.typeFilter = 'all';
+        } else if (tab === 'finance') {
+          state.viewMode = 'all';
+          state.categoryFilter = 'finance';
+          state.typeFilter = 'all';
+        } else if (tab === 'paper') {
+          state.viewMode = 'all';
+          state.categoryFilter = 'all';
+          state.typeFilter = 'paper';
+        } else if (tab === 'saved') {
+          state.viewMode = 'saved';
+          state.categoryFilter = 'all';
+          state.typeFilter = 'all';
+        }
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // GitHub Sync Modal & Quick Refresh
+      const ghModal = document.getElementById('githubSyncModal');
+      const toggleGhModal = (open) => {
+        if (open) {
+          document.getElementById('remoteFeedUrlInput').value = state.remoteFeedUrl || '';
+          document.getElementById('gistIdInput').value = state.gistId || '';
+          document.getElementById('gistTokenInput').value = state.gistToken || '';
+          document.getElementById('syncModalFeedback').classList.add('hidden');
+        }
+        ghModal.classList.toggle('hidden', !open);
+        ghModal.classList.toggle('flex', open);
+      };
+      document.getElementById('openGithubSyncBtn').addEventListener('click', () => toggleGhModal(true));
+      document.getElementById('closeGithubSyncBtn').addEventListener('click', () => toggleGhModal(false));
+      document.getElementById('githubSyncBackdrop').addEventListener('click', () => toggleGhModal(false));
+
+      document.getElementById('saveAndSyncGithubBtn').addEventListener('click', () => {
+        state.remoteFeedUrl = document.getElementById('remoteFeedUrlInput').value.trim();
+        state.gistId = document.getElementById('gistIdInput').value.trim();
+        state.gistToken = document.getElementById('gistTokenInput').value.trim();
+        savePersistedState();
+        if (state.remoteFeedUrl) {
+          syncRemoteFeedJson(state.remoteFeedUrl, false);
+        } else {
+          showToast('연동 설정을 저장했습니다.', 'emerald');
+        }
+        toggleGhModal(false);
+      });
+
+      document.getElementById('quickSyncFeedBtn').addEventListener('click', () => {
+        if (state.remoteFeedUrl) {
+          syncRemoteFeedJson(state.remoteFeedUrl, false);
+        } else {
+          toggleGhModal(true);
+        }
+      });
+
+      document.getElementById('gistPullBtn').addEventListener('click', () => {
+        state.gistId = document.getElementById('gistIdInput').value.trim();
+        state.gistToken = document.getElementById('gistTokenInput').value.trim();
+        savePersistedState();
+        syncGistState('pull');
+      });
+
+      document.getElementById('gistPushBtn').addEventListener('click', () => {
+        state.gistId = document.getElementById('gistIdInput').value.trim();
+        state.gistToken = document.getElementById('gistTokenInput').value.trim();
+        savePersistedState();
+        syncGistState('push');
+      });
+
+      // PWA Install Prompt Support
+      const installPwaBtn = document.getElementById('installPwaBtn');
+      window.addEventListener('beforeinstallprompt', (ev) => {
+        ev.preventDefault();
+        deferredPwaPrompt = ev;
+        installPwaBtn.classList.remove('hidden');
+        installPwaBtn.classList.add('inline-flex');
+      });
+      installPwaBtn.addEventListener('click', async () => {
+        if (!deferredPwaPrompt) return;
+        deferredPwaPrompt.prompt();
+        deferredPwaPrompt = null;
+        installPwaBtn.classList.add('hidden');
+      });
+
+      // PC Guide Modal
+      const pcModal = document.getElementById('pcGuideModal');
+      const togglePcModal = (open) => {
+        pcModal.classList.toggle('hidden', !open);
+        pcModal.classList.toggle('flex', open);
+      };
+      document.getElementById('pcGuideBtn').addEventListener('click', () => togglePcModal(true));
+      document.getElementById('pcGuideSidebarBtn').addEventListener('click', () => togglePcModal(true));
+      document.getElementById('closePcGuideBtn').addEventListener('click', () => togglePcModal(false));
+      document.getElementById('confirmPcGuideBtn').addEventListener('click', () => togglePcModal(false));
+      document.getElementById('pcGuideBackdrop').addEventListener('click', () => togglePcModal(false));
+
+      // JSON Export & Import
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const exportObj = {
+          exportedAt: new Date().toISOString(),
+          customItems: state.items.filter(i => i.isCustom),
+          readIds: state.readIds,
+          savedIds: state.savedIds,
+          memos: state.memos
+        };
+        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `pulsefeed-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('피드 데이터 JSON 백업 파일을 저장했습니다.', 'emerald');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || '{}'));
+            const baseItems = INITIAL_FEED_ITEMS.map(i => ({ ...i }));
+            const custom = Array.isArray(parsed.customItems) ? parsed.customItems : [];
+            state.items = [...custom, ...baseItems];
+            state.readIds = parsed.readIds || {};
+            state.savedIds = parsed.savedIds || {};
+            state.memos = parsed.memos || {};
+            savePersistedState();
+            renderAll();
+            showToast('백업 JSON 데이터를 성공적으로 복원했습니다.', 'emerald');
+          } catch (err) {
+            showToast('유효하지 않은 JSON 백업 파일입니다.', 'rose');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Safe Two-Click Reset
+      const resetBtn = document.getElementById('resetDataBtn');
+      resetBtn.addEventListener('click', () => {
+        if (!state.confirmResetPending) {
+          state.confirmResetPending = true;
+          resetBtn.textContent = '한 번 더 누르면 초기화';
+          setTimeout(() => {
+            state.confirmResetPending = false;
+            resetBtn.textContent = '기본값 초기화';
+          }, 3000);
+          return;
+        }
+        state.confirmResetPending = false;
+        resetBtn.textContent = '기본값 초기화';
+        state.items = INITIAL_FEED_ITEMS.map(i => ({ ...i }));
+        state.readIds = {};
+        state.savedIds = {};
+        state.memos = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderAll();
+        showToast('초기 브리핑 피드 상태로 복구했습니다.');
+      });
+
+      // PC Keyboard Shortcuts
+      document.addEventListener('keydown', e => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === '/') {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleImportModal(true);
+        } else if (e.key === 'u' || e.key === 'U') {
+          e.preventDefault();
+          state.viewMode = state.viewMode === 'unread' ? 'all' : 'unread';
+          renderAll();
+          showToast(state.viewMode === 'unread' ? '안 읽은 브리핑만 표시합니다.' : '전체 타임라인을 표시합니다.');
+        } else if (e.key === 'Escape') {
+          toggleImportModal(false);
+          togglePcModal(false);
+          toggleGhModal(false);
+          toggleMobileDrawer(false);
+        }
+      });
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      bindEvents();
+      renderAll();
+      loadRepoFeedJsonOnStartup();
+      if ("serviceWorker" in navigator && window.location.protocol === "https:") { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+    });
+  </script>
+</body>
+</html>

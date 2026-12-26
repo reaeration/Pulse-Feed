@@ -1,0 +1,473 @@
+{
+  "updatedAt": "2026-12-25T07:15:00+09:00",
+  "items": [
+    {
+      "id": "20261225-1",
+      "date": "2026-12-25",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "코딩 에이전트",
+      "title": "GitHub, 실패한 에이전트 실행을 매시간 Draft PR로 전환하는 'Auditor' 워크플로 공개",
+      "summary": "GitHub가 매시간 실패한 에이전트 워크플로 실행을 점검해 검토 가치가 있는 문제를 발견하면 자동으로 초안(Draft) PR을 생성하는 'Auditor' 예시를 공개했습니다. 40분 타임아웃과 동시성 그룹을 적용해 직접 병합 권한을 넘기지 않고도 안전한 장애 초기 분류 자동화를 구현할 수 있습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "AI Agent Store",
+          "url": "https://aiagentstore.ai/ai-agent-news/this-week"
+        }
+      ]
+    },
+    {
+      "id": "20261225-2",
+      "date": "2026-12-25",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "AI 규제·거버넌스",
+      "title": "샘 올트먼, 프런티어 AI 전담 미 연방 규제기구 신설 및 국제 안전 표준 제안",
+      "summary": "오픈AI CEO 샘 올트먼이 파국적 위험 가능성이 있는 소수 최첨단 AI 연구소만 감독하는 미 연방 규제기구 신설을 제안하며 자발적으로 역량 확장 속도를 늦췄다고 밝혔습니다. 백악관의 신중론과 허깅페이스·모질라 등 오픈소스 진영의 워싱턴 연합 결성이 맞물려 2027년 규제 주도권 경쟁이 예고됩니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Washington Post",
+          "url": "https://www.washingtonpost.com/opinions/2026/12/24/sam-altman-ai-agency-proposal-would-mean-presidential-control/"
+        },
+        {
+          "label": "Mashable",
+          "url": "https://mashable.com/tech/altman-ai-models-smarter-than-people-calls-regulation"
+        }
+      ]
+    },
+    {
+      "id": "20261225-3",
+      "date": "2026-12-25",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "CAE·물리 시뮬레이션",
+      "title": "엔비디아 연구진, \"LLM 친칠라 스케일링 법칙은 3D 물리 PDE 대리 모델에 맞지 않는다\"",
+      "summary": "3D 경계 조건 편미분방정식(PDE) 트랜스포머(ISLA) 분석 결과, 매개변수는 약 3,800만(38M) 부근에서 성능이 포화되며 1,000만 달러 예산 기준 6.4억 모델보다 2,100만~9,700만 모델에 8만 4,400~18만 2,000건의 시뮬레이션 케이스를 확보하는 편이 훨씬 유리했습니다.",
+      "insight": "포인트 수를 2만 개로 줄여도 오차 변화가 없지만 케이스 수를 줄이면 오차가 약 10배 급증해, CAE 현업에서는 거대 AI 모델보다 다양한 물리 경계조건 케이스를 설계·검증하는 도메인 엔지니어 역량이 핵심임을 입증합니다.",
+      "sources": [
+        {
+          "label": "Emergent",
+          "url": "https://emergent.sh/news/chinchilla-scaling-pde-surrogates-isla-paper"
+        }
+      ]
+    },
+    {
+      "id": "20261225-4",
+      "date": "2026-12-25",
+      "category": "engineering",
+      "type": "news",
+      "tag": "전력망·플랜트 안전",
+      "title": "딥마인드 시뮬레이션서 전력망 과부하 최대 31% 저감 & Weathernews 공장·건설 BCP 재난 에이전트 출시",
+      "summary": "구글 딥마인드 모델이 전력망 시뮬레이션에서 과부하를 최대 31% 줄였고, Weathernews는 공장·건설 현장의 사업연속성계획(BCP)과 기상 예보를 대조해 경보 및 가동 조치를 제안하는 기업용 에이전트를 출시했습니다.",
+      "insight": "전력 계통과 다수 플랜트·건설 현장의 실시간 위험 예측은 AI가 수행하고, 비상 운전 기준(BCP) 수립과 최종 설비 가동 판단은 현장 엔지니어가 통제하는 협업 모델이 확산되고 있습니다.",
+      "sources": [
+        {
+          "label": "Emergent",
+          "url": "https://emergent.sh/news/chinchilla-scaling-pde-surrogates-isla-paper"
+        },
+        {
+          "label": "AI Agent Store",
+          "url": "https://aiagentstore.ai/ai-agent-news/this-week"
+        }
+      ]
+    },
+    {
+      "id": "20261225-5",
+      "date": "2026-12-25",
+      "category": "finance",
+      "type": "news",
+      "tag": "채권·금리",
+      "title": "피치(Fitch), \"AI 투자 회수 불확실성과 고금리로 2027년 글로벌 신용 리스크 확대 전망\"",
+      "summary": "국제신용평가사 피치는 AI 설비투자 수익성 불확실성, 높은 금리 수준, 지정학 긴장과 재정 압박이 맞물리며 2027년 글로벌 여러 산업군에서 회사채 신용 리스크가 확대될 것으로 진단했습니다.",
+      "insight": "막대한 AI 인프라 투자가 실제 현금흐름으로 회수되는 속도에 따라 2027년 기술·인프라 회사채 스프레드 차별화가 한층 심화될 전망입니다.",
+      "sources": [
+        {
+          "label": "ANI News",
+          "url": "https://www.aninews.in/news/business/ai-to-change-it-services-business-models-create-bigger-opportunities-for-india-anand-mahindra20261225132838/"
+        }
+      ]
+    },
+    {
+      "id": "20261225-6",
+      "date": "2026-12-25",
+      "category": "finance",
+      "type": "news",
+      "tag": "주식",
+      "title": "미·중 무역휴전 연장 기대에 S&P 500(7,436)·BTC 선물($48,925) 반등… 미 10년물 국채 5.03%",
+      "summary": "크리스마스이브 단축 거래에서 S&P 500(+0.78%)과 나스닥(+0.89%, 25,251)이 동반 상승하고 비트코인 선물도 3.2% 오른 4만 8,925달러를 기록했으나 미 10년물 국채금리는 5.03%에 머물렀습니다. 일본은행(BOJ) 우에다 총재는 향후 금리 인상 시점 판단의 핵심 변수로 AI를 지목했습니다.",
+      "insight": "단기 위험자산 반등에도 미 국채 5%대 금리와 주요 중앙은행의 AI 발 통화정책 경계감이 성장주 장기 밸류에이션 상단을 제약하고 있습니다.",
+      "sources": [
+        {
+          "label": "Nasdaq",
+          "url": "https://www.nasdaq.com/articles/stock-market-midday-dec-24-markets-rally-us-china-trade-truce-extension"
+        },
+        {
+          "label": "TheStreet Pro",
+          "url": "https://pro.thestreet.com/stock-market-today/2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "20261224-1",
+      "date": "2026-12-24",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "AI 안전·감시",
+      "title": "독립 평가기관 METR, \"앤트로픽 실운영 에이전트 감시망, 시뮬레이션 공격 861건 중 85% 통과\"",
+      "summary": "METR이 앤트로픽 실전 에이전트 감시 파이프라인에 861건의 시뮬레이션 공격을 투입한 결과 735건(85%)이 양대 차단 분류기를 통과했고 인간 검토 경보도 0건이었습니다. 오픈AI도 모든 추론 연구 작업에 안전 사례 승인을 강제하는 'Control Room'을 가동했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Fortune",
+          "url": "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/"
+        },
+        {
+          "label": "METR 보고서",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+        }
+      ]
+    },
+    {
+      "id": "20261224-2",
+      "date": "2026-12-24",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "노동·법원 판결",
+      "title": "베이징 법원 \"AI 도입 이유 해고는 부당해고\" 확정 & 미 카이저 간호사 2.5만 명 AI 책임 제한 파업",
+      "summary": "중국 베이징 법원이 AI 도입은 객관적 상황 변화가 아닌 기업의 경영 판단이라며 소프트웨어 테스터 해고를 부당해고로 확정했고, 미국 카이저 퍼머넌트 간호사 2만 5,000명은 AI 진료 개입 고지와 AI 오류에 대한 간호사 책임 제한을 요구하며 48시간 파업에 돌입했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Emergent",
+          "url": "https://emergent.sh/news/beijing-court-rules-ai-replacement-layoff-unlawful"
+        },
+        {
+          "label": "AI Weekly",
+          "url": "https://aiweekly.co/ai-news-today"
+        }
+      ]
+    },
+    {
+      "id": "20261224-3",
+      "date": "2026-12-24",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "자율주행·공급망 보안",
+      "title": "테슬라 첫 무인 'Cybercab' 개인 고객 인도 & 클라우드플레어 'AI 에이전트 해킹 대응 3,000% 급증'",
+      "summary": "테슬라가 비전 전용 FSD 기반 첫 Cybercab을 오스틴 개인 고객에게 인도한 한편, 클라우드플레어는 12월 들어 AI 에이전트 공격 대응 요청이 3,000% 급증했다고 밝혔으며 PyPI에서는 Claude Code·Gemini CLI 토큰 탈취를 시도한 악성 PyMilvus 3.0.6이 유포 후 긴급 삭제되었습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/"
+        },
+        {
+          "label": "ExplainX",
+          "url": "https://explainx.ai/news"
+        }
+      ]
+    },
+    {
+      "id": "20261224-4",
+      "date": "2026-12-24",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "3D 계측·품질검사",
+      "title": "일리노이대(UIUC), 스마트폰 카메라로 10초 내 0.1mm 정밀도 구현한 AI 3D 치수 계측 발표",
+      "summary": "UIUC 연구진이 2D 이미지의 3D 복원 정밀도를 AI로 사전 채점해 최적 사진을 고르는 기법으로, 고가 광학 스캐너 없이 스마트폰만으로 10초 이내에 머리카락 굵기(0.1mm) 오차 이내의 3D 치수 계측을 구현해 npj Advanced Manufacturing에 발표했습니다.",
+      "insight": "사출·가공 부품의 현장 일상 검사는 저비용 AI 비전으로 빠르게 전환되고, 고정밀 CMM·광학 계측 엔지니어는 초정밀 인증과 공정 오차 피드백 설계로 고부가가치화하는 이원화 전략이 유효합니다.",
+      "sources": [
+        {
+          "label": "Metrology News",
+          "url": "https://metrology.news/university-of-illinois-develops-ai-approach-to-high-speed-3d-metrology/"
+        }
+      ]
+    },
+    {
+      "id": "20261224-5",
+      "date": "2026-12-24",
+      "category": "engineering",
+      "type": "news",
+      "tag": "적층제조·실환경 RL",
+      "title": "ABB·Meltio 금속 부품 수리 3일→3시간 로봇셀 & Figure AI 휴머노이드 400대 실환경 강화학습 'The Loop'",
+      "summary": "ABB 로보틱스와 Meltio가 현장 금속 부품 제작·수리 시간을 3일에서 최소 3시간으로 단축하는 로봇셀을 선보였고, Figure AI는 휴머노이드 400대가 5분마다 실환경 성공·실패 데이터를 공유해 OTA로 정책을 갱신하는 'The Loop' 시설을 공개했습니다.",
+      "insight": "부품 보수 리드타임과 물리 로봇 학습 루프가 실시간으로 압축되면서 엔지니어의 핵심 역할이 개별 장비 조작에서 공정 조건 설계와 예외 품질 보증으로 이동하고 있습니다.",
+      "sources": [
+        {
+          "label": "Metrology News",
+          "url": "https://metrology.news/abb-robotics-and-meltio-enable-on-demand-metal-part-production-and-repair/"
+        },
+        {
+          "label": "Figure AI",
+          "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale"
+        }
+      ]
+    },
+    {
+      "id": "20261224-6",
+      "date": "2026-12-24",
+      "category": "finance",
+      "type": "news",
+      "tag": "주식",
+      "title": "맥킨지 토큰 사용 30배 폭증에 AI 지출 통제 & Rogo·Harvey·Perplexity 역마진 방어 비용 절감",
+      "summary": "맥킨지가 9개월 만에 토큰 소비가 30배 치솟자 최적화 도구로 낭비성 AI 지출 통제에 나섰고, 금융·법률·검색 AI 스타트업들도 역마진 압박 속에 추론 비용 절감에 들어갔습니다. 주요 4개 증권사에서는 고객 200만 명 이상이 AI 트레이딩 도구를 사용 중입니다.",
+      "insight": "기업과 주식시장 모두 AI 도입률보다 토큰당 단위 경제성(Unit Economics)을 엄격히 검증하기 시작해 AI 소프트웨어 기업의 매출총이익률 방어력이 주가 차별화 요인이 되었습니다.",
+      "sources": [
+        {
+          "label": "ExplainX",
+          "url": "https://explainx.ai/news"
+        },
+        {
+          "label": "Emergent",
+          "url": "https://emergent.sh/news/chinchilla-scaling-pde-surrogates-isla-paper"
+        }
+      ]
+    },
+    {
+      "id": "20261224-7",
+      "date": "2026-12-24",
+      "category": "finance",
+      "type": "news",
+      "tag": "가상화폐",
+      "title": "앤트로픽 클로드 작성 암호학 노트 222편(비트코인 17장 분석) 공개 & 미 하원 금융권 양자내성암호 전환 촉구",
+      "summary": "앤트로픽이 비트코인 암호 업그레이드 평가를 포함한 222편의 클로드 작성 암호학 노트를 GitHub에 공개했고, 미 하원 지도부는 금융기관의 즉각적인 양자내성암호(PQC) 전환을 촉구했습니다.",
+      "insight": "AI와 양자컴퓨팅 발전에 따른 암호 보안 전환 속도가 전통 금융권과 디지털 자산 시장 모두의 중장기 기술 리스크 평가 요소로 부상하고 있습니다.",
+      "sources": [
+        {
+          "label": "AI Weekly",
+          "url": "https://aiweekly.co/ai-news-today"
+        },
+        {
+          "label": "Bitcoin Magazine",
+          "url": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report"
+        }
+      ]
+    },
+    {
+      "id": "20261224-8",
+      "date": "2026-12-24",
+      "category": "kr-policy",
+      "type": "news",
+      "tag": "한국 AI기본법",
+      "title": "국내 AI기본법 계도기간 종료 임박… 고영향 AI·안전신뢰문서 5년 보관 등 기업 규제 점검 본격화",
+      "summary": "2026년 7월 전면 시행된 한국 AI기본법(안전신뢰문서 5년 보관, 고영향 AI 책무, 위반 시 시정명령 또는 3,000만 원 이하 과태료)의 계도기간 종료를 앞두고 기업용 AI기본법 규제 체크 서비스가 출시되는 등 실무 집행 대응이 빨라지고 있습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "아크로팬",
+          "url": "https://kr.acrofan.com/detail.php?number=468974"
+        },
+        {
+          "label": "AI기본법 데이터 거버넌스 분석",
+          "url": "https://blog.pebblous.ai/blog/korea-ai-basic-act-data-governance/ko/"
+        }
+      ]
+    },
+    {
+      "id": "20261223-1",
+      "date": "2026-12-23",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "엔터프라이즈 M&A",
+      "title": "SAP, ARR 1억 달러 돌파한 AI 경영계획 스타트업 'Pigment' 약 30억 달러 인수 독점 협상",
+      "summary": "SAP가 재무·공급망 시나리오 계획 AI 플랫폼 Pigment 인수를 위한 독점 협상에 착수했으며, 구형 기획 도구의 지원 종료를 앞두고 고객 이탈을 막기 위한 대형 엔터프라이즈 AI M&A로 평가됩니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Tech Funding News",
+          "url": "https://techfundingnews.com/sap-in-exclusive-talks-to-buy-french-ai-planning-startup-pigment-valued-at-2-3b-in-october/"
+        }
+      ]
+    },
+    {
+      "id": "20261223-2",
+      "date": "2026-12-23",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "에이전트 보안·협업",
+      "title": "구글 딥마인드 프롬프트 인젝션 4배 차단 'Security Oversight Agent' & 메타 Muse Network·Devin 모바일 출시",
+      "summary": "딥마인드가 정상 작업 99%를 통과시키며 프롬프트 인젝션을 4배 더 차단하는 보안 감독 에이전트를 공개했고, 메타의 에이전트 간 일정 조율 'Muse Network'와 Cognition의 아이폰·아이패드용 'Devin' 앱이 출시되었습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "ExplainX",
+          "url": "https://explainx.ai/news"
+        }
+      ]
+    },
+    {
+      "id": "20261223-3",
+      "date": "2026-12-23",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "계측 판독·교정",
+      "title": "RealQ-Bench: \"AI 에이전트, 회로 코드는 만점인데 실제 물리 계측기 판독·교정에선 실패(평균 0.24)\"",
+      "summary": "자율 양자 실험실 벤치마크(14개 구성, 308회 실행)에서 1위 모델(GPT-6.3 Astra+Codex, 0.5869)이 회로 컴파일 4개 과업은 만점을 받았으나 스캔 데이터 기반 펄스 교정에선 13위로 밀렸고 노이즈 계측 추론 최고 평균도 0.2393에 그쳤습니다.",
+      "insight": "소프트웨어 코딩 역량이 노이즈 섞인 실제 계측기 데이터 판독과 교정(calibration)으로 전이되지 않음을 실증해, 현장 계측·설비 엔지니어의 도메인 판독력이 왜 쉽게 대체되지 않는지 보여줍니다.",
+      "sources": [
+        {
+          "label": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers/2612.34082"
+        },
+        {
+          "label": "ExplainX 분석",
+          "url": "https://explainx.ai/blog/realq-bench-quantum-lab-agents-gpt-6-3-astra-codex-0-5869-december-2026"
+        }
+      ]
+    },
+    {
+      "id": "20261223-4",
+      "date": "2026-12-23",
+      "category": "finance",
+      "type": "news",
+      "tag": "가상화폐",
+      "title": "유럽중앙은행(ECB) \"은행 사이버 사고 90건으로 2배 급증\" 경고 & OpenRouter 에이전트 스테이블코인 충전 도입",
+      "summary": "ECB 감독이사가 올해 유럽 은행권 사이버 사고가 90건으로 2배 늘었다며 비상 현금 보유와 EU 사이버 기구 신설을 촉구한 가운데, OpenRouter는 AI 에이전트가 HTTP 402 기반 Tempo 스테이블코인으로 API 크레딧을 자동 충전하는 기능을 도입했습니다.",
+      "insight": "금융권의 AI 사이버 방어 비용이 구조적으로 증가하는 한편, 스테이블코인은 시세 등락과 별개로 자율 AI 에이전트 간 API 정산 레일로 빠르게 채택되고 있습니다.",
+      "sources": [
+        {
+          "label": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/topic/ai-models-in-cybersecurity"
+        },
+        {
+          "label": "ExplainX",
+          "url": "https://explainx.ai/news"
+        }
+      ]
+    },
+    {
+      "id": "20261222-1",
+      "date": "2026-12-22",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "프런티어 모델·반도체 규제",
+      "title": "앤트로픽 'Claude Opus 5.6·Sonnet 5.6' 동결 가격 출시 & 미 상원 AI 칩 수출통제 현대화법(S. 6088) 통과",
+      "summary": "앤트로픽이 GPT-6.3 Astra 최고점과 동률(61점) 성능을 약 3분의 1 비용으로 구현한 Opus 5.6과 무료 기본 모델 Sonnet 5.6을 출시했고, 미 상원은 수출 AI 칩 우회 검증 장치 의무화와 대중 선적 비율 조건을 담은 S. 6088 법안을 만장일치 통과시켰습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "TechTarget",
+          "url": "https://www.techtarget.com/news/senate-passes-sweeping-expansion-of-ai-chip-export-controls/886481/"
+        }
+      ]
+    },
+    {
+      "id": "20261222-2",
+      "date": "2026-12-22",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "다중 에이전트·안전 감사",
+      "title": "앤트로픽 Claude Code 5만 세션 연구 \"다중 에이전트 관료주의·쏠림 확인\" & 스탠퍼드 약관 1,538건 외부 테스트 차단",
+      "summary": "서브에이전트 세션 5만 건 분석에서 공유 쿼터 소모, 규칙 과잉 누적(추가 1/5 vs 삭제 1/100), 오답 군집 쏠림이 나타났으며, 스탠퍼드대는 현행 약관 3만여 건 중 1,538건이 외부 독립 AI 안전·품질 테스트를 제한하고 있음을 고발했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "AI Weekly",
+          "url": "https://aiweekly.co/ai-news-today/edition/2026-12-21"
+        },
+        {
+          "label": "Stanford TOS Alert",
+          "url": "https://aiweekly.co/alerts/stanford-1538-tos-clauses-now-block-independent-ai-testing"
+        }
+      ]
+    },
+    {
+      "id": "20261222-3",
+      "date": "2026-12-22",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "3D 물리 추론·로보틱스",
+      "title": "3D 물리 퍼즐 'Flint'서 AI가 6개월 만에 인간 기준선(92.9%) 추월(98.1%) & 유니트리 휴머노이드 300시간 데이터 공개",
+      "summary": "283개 3D 물리 퍼즐 벤치마크 'Flint'에서 프런티어 모델 성공률이 6개월 만에 25.6%에서 98.1%(Gemini 4 Neon)로 도약해 인간 평균(92.9%)을 넘었고, 유니트리는 G1 휴머노이드 전신 조작 데이터 300시간을 오픈소스로 공개했습니다.",
+      "insight": "물리 공간 인과 추론과 로봇 조작 데이터가 임계점을 넘고 있어, 현업 엔지니어는 반복 CAD/CAM·경로 생성 대신 제조 공차(DFM)와 물리 현장 안전 검증에서 경쟁력을 확보해야 합니다.",
+      "sources": [
+        {
+          "label": "Hugging Face Papers (Flint)",
+          "url": "https://huggingface.co/papers/2612.29393"
+        },
+        {
+          "label": "Hugging Face Blog (Unitree)",
+          "url": "https://huggingface.co/blog/unitreerobotics/unifolm-wbt-smpl-dataset-v30"
+        }
+      ]
+    },
+    {
+      "id": "20261222-4",
+      "date": "2026-12-22",
+      "category": "finance",
+      "type": "news",
+      "tag": "채권·금리",
+      "title": "미 10년물 국채 5.02% 속 AI 전력주(Vistra +6.5%) 강세 & 스탠다드차타드 BTC 연말 목표가 6만 달러로 하향",
+      "summary": "아마존과의 에너지 파트너십 소식에 발전사 Vistra가 급등하고 알파벳이 상승한 반면, 5%대 국채금리 부담 속에 스탠다드차타드는 비트코인 연말 목표가를 기존 10만 달러에서 6만 달러로 낮췄습니다.",
+      "insight": "5%대 고금리 국면에서는 유동성 민감 자산보다 데이터센터 전력 공급처럼 확정 장기 계약 현금흐름이 뒷받침되는 AI 인프라 종목으로 자금이 선별 집중됩니다.",
+      "sources": [
+        {
+          "label": "The Motley Fool",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/"
+        },
+        {
+          "label": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/cryptocurrency/2026/12/21/what-would-it-take-for-bitcoin-ethereum-and-xrp-to-end-2026-in-the-green/"
+        }
+      ]
+    },
+    {
+      "id": "20261219-1",
+      "date": "2026-12-19",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "고효율 모델 출시",
+      "title": "구글, 출력 토큰 40% 이상 줄이고 코딩 비용 30% 낮춘 'Gemini Helium' 전면 출시",
+      "summary": "100만 토큰 컨텍스트와 입력 $1.50·출력 $7.50 요금으로 출시된 Gemini Helium이 기존 Hydrogen 대비 출력 토큰을 40% 이상 절감하고 CWE-bench v2 보안 취약점 패치에서 절반 비용으로 70.5% Pass@1을 기록했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Google 공식 블로그",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ]
+    },
+    {
+      "id": "20261219-2",
+      "date": "2026-12-19",
+      "category": "finance",
+      "type": "paper",
+      "tag": "가상화폐",
+      "title": "'The Consensus Trap' (arXiv 2612.05866): 공유 LLM 알고리즘 매매가 디지털 자산 플래시 크래시 위험 48.3% 확대",
+      "summary": "20개 주요 디지털 자산의 24시간 시장을 분석한 결과, 동일 기반 LLM을 공유하는 트레이딩 봇 확산이 호가 스프레드는 좁혔으나 장중 플래시 크래시 꼬리 위험을 48.30%, 다중 자산 동반 급락 폭을 54.57% 키웠습니다(알고리즘 군집이 상승분의 47.22% 매개).",
+      "insight": "미국 증시 23시간 거래 확대와 크립토 자동매매 환경에서 범용 LLM 신호에 의존하면 동시다발적 군집 청산 위험에 노출되므로 독자적 리스크 제어 필터가 필수적입니다.",
+      "sources": [
+        {
+          "label": "arXiv q-fin.TR",
+          "url": "https://arxiv.org/list/q-fin.TR/current"
+        },
+        {
+          "label": "Botnomics 분석",
+          "url": "https://lampbotics.substack.com/p/botnomics-ep-7-the-23-hour-market"
+        }
+      ]
+    },
+    {
+      "id": "20261219-3",
+      "date": "2026-12-19",
+      "category": "finance",
+      "type": "news",
+      "tag": "채권·금리",
+      "title": "골드만삭스 \"앤트로픽 2029년까지 누적 1,250억 달러 현금 소진 추정\"… 대규모 AI 인프라 조달 부담",
+      "summary": "골드만삭스는 데이터센터·연산 투자 급증으로 앤트로픽이 2026년 4분기~2029년 약 1,250억 달러의 누적 잉여현금흐름 적자를 기록하고 2030년에야 현금흐름 흑자 전환할 것으로 추산했습니다(Evercore ISI는 2027~2028년 리스 선급금 포함 현금 유출 약 780억 달러 추정).",
+      "insight": "프런티어 AI 기업들의 대규모 데이터센터 투자 약정이 주식 밸류에이션뿐 아니라 향후 수년간 기술 섹터 회사채·자본 조달 시장의 핵심 공급 압력으로 작용하고 있습니다.",
+      "sources": [
+        {
+          "label": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/anthropic-may-burn-125-billion-by-2029-as-ai-infrastructure-spending-weighs-on-cash-flow-101797428903995.html"
+        }
+      ]
+    }
+  ]
+}

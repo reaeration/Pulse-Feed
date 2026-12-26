@@ -1,0 +1,19 @@
+{
+  "name": "PulseFeed — AI · 엔지니어링 · 금융 브리핑",
+  "short_name": "PulseFeed",
+  "description": "해외 AI · 전통 엔지니어링 접목 · 금융(주식·채권·가상화폐) 최신순 타임라인 피드",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020617",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
