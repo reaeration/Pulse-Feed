@@ -1,10 +1,12 @@
+```python
 #!/usr/bin/env python3
 """
 PulseFeed Daily Briefing Updater (GitHub Actions -> data/feed.json)
 Runs daily around 07:00 KST via GitHub Actions:
 1. Collects past-24h headlines & preprints from overseas tech/AI RSS, engineering/metrology feeds,
    finance/crypto feeds, Korea AI law/regulation feeds, and arXiv API (cs.AI, cs.RO, cs.CE, q-fin).
-2. Summarizes and structures them via Google GenAI SDK (Gemini API) into PulseFeed's 3-pillar schema.
+2. Summarizes and structures them via Google GenAI SDK (Gemini API) using current active free-tier
+   models (gemini-helium -> gemini-3.8-flash -> gemini-3.5-flash-lite + dynamic model discovery).
 3. Prepends new cards to data/feed.json so the web app displays the newest date at the top.
 """
 
@@ -12,6 +14,7 @@ import datetime
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -33,7 +36,7 @@ RSS_SOURCES = {
     "engineering": [
         ("Metrology News", "https://metrology.news/feed/"),
         ("Automation World", "https://www.automationworld.com/rss.xml"),
-        ("IEEE Spectrum Robotics/AI", "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"),
+        ("IEEE Spectrum AI", "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"),
     ],
     "finance": [
         ("CNBC Tech", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
@@ -51,13 +54,27 @@ RSS_SOURCES = {
 }
 
 ARXIV_QUERIES = [
-    ("arXiv AI/Agents", "cat:cs.AI+OR+cat:cs.LG", 10),
-    ("arXiv Engineering/Robotics/PDE", "cat:cs.CE+OR+cat:cs.RO", 8),
-    ("arXiv Quant Finance", "cat:q-fin.TR+OR+cat:q-fin.PM+OR+cat:q-fin.CP", 6),
+    ("arXiv AI/Agents", "cat:cs.AI+OR+cat:cs.LG", 8),
+    ("arXiv Engineering/Robotics/PDE", "cat:cs.CE+OR+cat:cs.RO", 6),
+    ("arXiv Quant Finance", "cat:q-fin.TR+OR+cat:q-fin.PM+OR+cat:q-fin.CP", 5),
+]
+
+DEFAULT_FREE_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-helium",
+    "gemini-4-hydrogen",
+    "gemini-3.6-flash",
+    "gemini-3.1-flash-lite",
 ]
 
 
-def fetch_rss_candidates(max_per_feed: int = 8) -> dict:
+def clean_html_tags(raw: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", raw or "")
+    return " ".join(text.split())
+
+
+def fetch_rss_candidates(max_per_feed: int = 6) -> dict:
     collected = {}
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=36)
     for group, feeds in RSS_SOURCES.items():
@@ -66,9 +83,9 @@ def fetch_rss_candidates(max_per_feed: int = 8) -> dict:
             try:
                 parsed = feedparser.parse(url)
                 for entry in parsed.entries[:max_per_feed]:
-                    title = (entry.get("title") or "").strip()
+                    title = clean_html_tags(entry.get("title") or "")
                     link = (entry.get("link") or "").strip()
-                    summary = (entry.get("summary") or entry.get("description") or "").strip()
+                    summary = clean_html_tags(entry.get("summary") or entry.get("description") or "")
                     if not title or not link:
                         continue
                     if entry.get("published_parsed"):
@@ -79,7 +96,7 @@ def fetch_rss_candidates(max_per_feed: int = 8) -> dict:
                         "source": label,
                         "title": title,
                         "url": link,
-                        "snippet": summary[:420],
+                        "snippet": summary[:320],
                     })
             except Exception as exc:
                 print(f"[WARN] RSS fetch skipped ({label}): {exc}", file=sys.stderr)
@@ -95,7 +112,7 @@ def fetch_arxiv_candidates() -> list:
             f"&sortBy=submittedDate&sortOrder=descending&max_results={max_results}"
         )
         try:
-            req = urllib.request.Request(api_url, headers={"User-Agent": "PulseFeedBot/1.0"})
+            req = urllib.request.Request(api_url, headers={"User-Agent": "PulseFeedBot/1.1"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 xml_bytes = resp.read()
             parsed = feedparser.parse(xml_bytes)
@@ -108,11 +125,43 @@ def fetch_arxiv_candidates() -> list:
                         "source": label,
                         "title": title,
                         "url": link,
-                        "snippet": summary[:500],
+                        "snippet": summary[:380],
                     })
         except Exception as exc:
             print(f"[WARN] arXiv fetch skipped ({label}): {exc}", file=sys.stderr)
     return papers
+
+
+def extract_json_payload(raw_text: str):
+    cleaned = (raw_text or "").strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    return json.loads(cleaned)
+
+
+def build_candidate_models(client: genai.Client) -> list:
+    preferred = os.environ.get("GEMINI_MODEL", "").strip()
+    candidates = []
+    if preferred and "2.5" not in preferred:
+        candidates.append(preferred)
+    candidates.extend(DEFAULT_FREE_MODELS)
+
+    # Dynamically append available text generation models on this API key as safety net
+    try:
+        for m in client.models.list():
+            name = (getattr(m, "name", "") or "").replace("models/", "")
+            actions = getattr(m, "supported_actions", None) or []
+            if not name or "generateContent" not in actions:
+                continue
+            if any(skip in name for skip in ("2.5", "image", "tts", "audio", "live", "embed", "veo", "lyria", "pro")):
+                continue
+            if "gemini-" in name and ("flash" in name or "helium" in name or "hydrogen" in name):
+                candidates.append(name)
+    except Exception as exc:
+        print(f"[WARN] Model list check skipped: {exc}", file=sys.stderr)
+
+    return list(dict.fromkeys(candidates))
 
 
 def generate_structured_briefing(raw_bundle: dict, target_date: str, existing_titles: list) -> list:
@@ -120,15 +169,14 @@ def generate_structured_briefing(raw_bundle: dict, target_date: str, existing_ti
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY 환경변수가 설정되지 않았습니다. GitHub Secrets를 확인해 주세요.")
 
-    preferred_model = os.environ.get("GEMINI_MODEL", "gemini-helium").strip() or "gemini-helium"
-    fallback_models = [preferred_model, "gemini-2.5-flash"]
-
     client = genai.Client(api_key=api_key)
+    candidate_models = build_candidate_models(client)
+    print(f"[INFO] Candidate models order: {candidate_models}")
 
     prompt = f"""당신은 엔지니어링 전문가 및 자본시장 투자자를 위한 데일리 기술·AI 브리핑 에디터입니다.
 오늘 날짜(KST)는 {target_date} 입니다.
 아래 수집된 최신 해외 뉴스·국내 규제 소식·arXiv 논문 후보 데이터만을 근거로(추측이나 미확인 사실 생성 금지),
-기존에 이미 등록된 헤드라인({json.dumps(existing_titles[:30], ensure_ascii=False)})과 중복되지 않는 핵심 항목을 선별해 JSON 배열로 반환하세요.
+기존에 이미 등록된 헤드라인({json.dumps(existing_titles[:25], ensure_ascii=False)})과 중복되지 않는 핵심 항목을 선별해 순수 JSON 배열로만 반환하세요.
 
 [선별 및 작성 기준]
 1. 해외 주요 기술·AI 뉴스 및 핵심 AI 논문 (`category`: "global-ai"):
@@ -147,8 +195,8 @@ def generate_structured_briefing(raw_bundle: dict, target_date: str, existing_ti
 [출력 JSON 스키마 (배열)]
 [
   {{
-    "category": "global-ai" | "engineering" | "finance" | "kr-policy",
-    "type": "news" | "paper",
+    "category": "global-ai",
+    "type": "news",
     "tag": "세부 태그 문자열",
     "title": "한국어 핵심 헤드라인",
     "summary": "무슨 내용이며 왜 중요한지 1~2문장 설명",
@@ -163,28 +211,29 @@ def generate_structured_briefing(raw_bundle: dict, target_date: str, existing_ti
 {json.dumps(raw_bundle, ensure_ascii=False)}
 """
 
-    last_err = None
-    for model_name in dict.fromkeys(fallback_models):
+    errors_seen = []
+    for model_name in candidate_models:
         try:
+            # Omit sampling params (temperature/top_k) for full compatibility with Gemini Helium & Gemini 3.x/4 models
             resp = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    temperature=0.2,
                 ),
             )
-            parsed = json.loads(resp.text)
+            parsed = extract_json_payload(resp.text)
             if isinstance(parsed, dict) and "items" in parsed:
                 parsed = parsed["items"]
             if isinstance(parsed, list) and len(parsed) > 0:
                 print(f"[INFO] Generated {len(parsed)} items using model={model_name}")
                 return parsed
         except Exception as exc:
-            last_err = exc
-            print(f"[WARN] Model {model_name} failed: {exc}", file=sys.stderr)
+            err_msg = f"{model_name}: {exc}"
+            errors_seen.append(err_msg)
+            print(f"[WARN] Model {err_msg}", file=sys.stderr)
 
-    raise RuntimeError(f"모든 Gemini 모델 호출 실패: {last_err}")
+    raise RuntimeError("모든 Gemini 모델 호출 실패:\n" + "\n".join(errors_seen))
 
 
 def main() -> None:
@@ -269,3 +318,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+```
