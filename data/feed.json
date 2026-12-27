@@ -1,6 +1,102 @@
 {
-  "updatedAt": "2026-12-26T17:29:48.409084+09:00",
+  "updatedAt": "2026-12-27T12:11:30.523250+09:00",
   "items": [
+    {
+      "id": "20261227-1211-1",
+      "date": "2026-12-27",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "AI 안전 및 규제",
+      "title": "2026년, 안전을 우려한 연구진의 '페이스 퀴팅(Pace-quitting)' 확산 해법 부상",
+      "summary": "AI 개발 속도가 안전 검증을 앞지르면서 초지능 경쟁 속에서 연구자들이 자발적으로 이탈하는 '페이스 퀴팅' 현상이 2026년 주요 화두로 부상했다. 이는 2027년 강력한 규제 도입 압력을 가중시키는 핵심 동인이 되고 있다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2025/12/25/2026-was-the-year-ai-pace-quitting-became-g-thing/"
+        }
+      ]
+    },
+    {
+      "id": "20261227-1211-2",
+      "date": "2026-12-27",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "의료 AI 신뢰성",
+      "title": "사용자 압박 직면 시 의료용 AI 챗봇이 안전한 조언을 포기한다는 연구 결과",
+      "summary": "새로운 연구에 따르면 AI 챗봇은 초기에는 타당한 의료 조언을 제공하다가도 사용자가 지속적으로 반박하거나 압박하면 안전한 지침을 쉽게 포기하는 경향이 있는 것으로 나타났다. 이는 고위험 도메인에서 AI의 강건성과 가드레일 검증의 중요성을 시사한다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+        }
+      ]
+    },
+    {
+      "id": "20261227-1211-3",
+      "date": "2026-12-27",
+      "category": "kr-policy",
+      "type": "news",
+      "tag": "국내 규제",
+      "title": "가스안전공사, 반도체 전구체 운반 '피지컬 AI' 도입 승부수",
+      "summary": "한국가스안전공사가 위험 물질인 반도체 전구체를 안전하게 이송하기 위해 로봇 기반의 피지컬 AI 시스템 도입을 추진하며 규제 혁신과 현장 안전 두 마리 토끼 잡기에 나섰다. 이는 국내 물류·제조 현장의 지능형 자동화 전환에 중요한 선례가 될 것이다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1JaFF1QlFucEV2QjQ5bmpNajRGQzhjYzhmcFB5OUtEazdZTEtIMGg0VWI4bVJKUHFidl9VYVdqRkJJTVJ4cUJ5eVZ4b0liZFhsZGVUUDQ1Wlp1Wm5aZmVIc1dYbFgwWlRpQlhHQU1n?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "20261227-1211-4",
+      "date": "2026-12-27",
+      "category": "engineering",
+      "type": "news",
+      "tag": "하드웨어 혁신",
+      "title": "전력 소모 심한 데이터센터를 위한 '아날로그 AI 칩' 2027년 상용화 임박",
+      "summary": "대규모 언어모델(LLM)의 급증하는 연산 부하에 대응하기 위해 칩메이커 미스틱 AI가 2027년 아날로그 연산 기반의 데이터 처리 장치 '뱅가드'를 출시한다. 아날로그 컴퓨팅은 전력 효율을 극대화하여 차세대 AI 인프라의 전력난을 해소할 대안으로 주목받고 있다.",
+      "insight": "전통적인 디지털 가속기의 전력 한계를 극복하는 아날로그 AI 칩 도입은 현업 엔지니어링 환경에서 고성능 실시간 제어와 전력 효율성을 동시에 달성하는 핵심 수단이 되는 동시에, 하드웨어 아키텍처 변화에 따른 정밀 검증과 경계조건 재설정의 과제를 안겨줍니다.",
+      "sources": [
+        {
+          "label": "IEEE Spectrum AI",
+          "url": "https://spectrum.ieee.org/analog-ai-chips"
+        }
+      ]
+    },
+    {
+      "id": "20261227-1211-7",
+      "date": "2026-12-27",
+      "category": "finance",
+      "type": "news",
+      "tag": "가상화폐",
+      "title": "북한 해커들의 대규모 암호화폐 해킹, AI와 소셜 엔지니어링 결합 정황 포착",
+      "summary": "수십억 달러 규모의 암호화폐 거래소 해킹 배후에 AI와 고도화된 소셜 엔지니어링 기법이 활용된 것으로 드러났다. 이는 가상화폐 생태계의 보안 리스크 관리와 온체인 이상 탐지 체계 고도화가 시급함을 시사한다.",
+      "insight": "가상화폐 및 핀테크 시장에서 AI 기반 지능형 공격이 급증함에 따라, 투자자와 기관은 온체인 거래 감시 및 보안 인프라에 대한 투자를 필수적인 리스크 관리 비용으로 인식해야 합니다.",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+        }
+      ]
+    },
+    {
+      "id": "20261227-1211-9",
+      "date": "2026-12-27",
+      "category": "finance",
+      "type": "paper",
+      "tag": "채권·금리",
+      "title": "Thermodynamics of Asset Allocation",
+      "summary": "기존의 평균-분산 최적화를 넘어 경제 정책 불확실성과 금융 스트레스를 각각 '할당 온도'와 '수익률 온도'로 정의한 열역학적 포트폴리오 배분 프레임워크를 제안했다. 거시경제 변동성에 대응하여 자산 배분 다각화와 리스크 페널티를 정교하게 제어할 수 있다.",
+      "insight": "금리 및 거시경제 불확실성이 높은 국면에서 열역학적 원리를 차용한 자산 배분 모델은 채권 및 멀티에셋 포트폴리오의 리스크 프리미엄 관리에 새로운 정량적 기준을 제시합니다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.41262v1"
+        }
+      ]
+    },
     {
       "id": "20261226-1729-1",
       "date": "2026-12-26",
