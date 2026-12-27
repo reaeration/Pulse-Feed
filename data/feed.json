@@ -1,20 +1,175 @@
 {
-  "updatedAt": "2026-12-27T12:11:30.523250+09:00",
+  "updatedAt": "2026-12-27T12:42:44.170048+09:00",
   "items": [
     {
-      "id": "20261227-1211-1",
+      "id": "20261227-1242-1",
       "date": "2026-12-27",
       "category": "global-ai",
-      "type": "news",
-      "tag": "AI 안전 및 규제",
-      "title": "2026년, 안전을 우려한 연구진의 '페이스 퀴팅(Pace-quitting)' 확산 해법 부상",
-      "summary": "AI 개발 속도가 안전 검증을 앞지르면서 초지능 경쟁 속에서 연구자들이 자발적으로 이탈하는 '페이스 퀴팅' 현상이 2026년 주요 화두로 부상했다. 이는 2027년 강력한 규제 도입 압력을 가중시키는 핵심 동인이 되고 있다.",
+      "type": "paper",
+      "tag": "월드 모델",
+      "title": "WorldShop: 상호작용형 월드 모델에서 추가 학습 없이 생성된 장면을 편집하는 기법",
+      "summary": "단일 참조 이미지로 탐색 가능한 환경을 청크 단위로 생성하는 자기회귀 월드 모델에서, 별도 추가 학습이나 오프라인 편집 없이 이미 생성된 장면을 수정하는 프레임워크 'WorldShop'이 제안됐다. 탐색 방향 제어에 머물던 기존 상호작용형 월드 모델의 사후 수정 한계를 낮추는 연구다.",
       "insight": "",
       "sources": [
         {
-          "label": "TechCrunch AI",
-          "url": "https://techcrunch.com/2025/12/25/2026-was-the-year-ai-pace-quitting-became-g-thing/"
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.41455v1"
         }
+      ],
+      "rawTitles": [
+        "WorldShop: Training-Free Scene Editing for Interactive World Models"
+      ]
+    },
+    {
+      "id": "20261227-1242-2",
+      "date": "2026-12-27",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "월드 모델",
+      "title": "Strongly Language-Centric Causal World Models: 비디오 월드 모델의 '언어 중심성' 재정의",
+      "summary": "언어를 클립당 1회 프롬프트나 계획으로만 활용하는 기존 비디오 월드 모델의 한계를 짚고, 프레임당 텍스트 토큰 수와 텍스트 갱신 빈도로 측정하는 '언어 중심성(language centricity)' 개념을 정립했다. 행동·지시·목표에 따른 장면 전개를 더 세밀한 텍스트 표현으로 모델링하려는 접근이다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.41447v1"
+        }
+      ],
+      "rawTitles": [
+        "Strongly Language-Centric Causal World Models"
+      ]
+    },
+    {
+      "id": "20261227-1242-3",
+      "date": "2026-12-27",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "프롬프트 최적화",
+      "title": "MO-GEPA: 정확도와 추론 부담을 동시에 다루는 파레토 기반 다중 목적 프롬프트 탐색",
+      "summary": "자연어 성찰로 실패를 진단해 프롬프트를 자동 개선하는 기존 GEPA 방식에 파레토 기반 다중 목적 탐색을 결합한 'MO-GEPA'가 제안됐다. 작업 정확도 극대화와 추론 부담 최소화처럼 상충하는 실무 목표를 함께 고려해 프롬프트를 최적화하는 데 초점을 맞춘다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.41428v1"
+        }
+      ],
+      "rawTitles": [
+        "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution"
+      ]
+    },
+    {
+      "id": "20261227-1242-4",
+      "date": "2026-12-27",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "의료 AI·벤치마크",
+      "title": "EdgeCase-EHR: 임상 이상 사례 보고서 기반 의료 AI 예측·인사이트 벤치마크 공개",
+      "summary": "의사들이 매년 발표하는 임상 이상 사례 보고서를 바탕으로, 비정형 환자 탐지·중증 결과 예측·인사이트 생성 능력을 측정하는 지식 기반 벤치마크 'EdgeCase-EHR'이 구축됐다. 기존 질병·진단·치료 이해의 경계에 있는 드문 사례에서 AI 시스템의 신뢰성을 점검하는 데 활용된다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.41423v1"
+        }
+      ],
+      "rawTitles": [
+        "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases"
+      ]
+    },
+    {
+      "id": "20261227-1242-6",
+      "date": "2026-12-27",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "로보틱스·벤치마크",
+      "title": "Seasoned Place: 180개 시계열 세션으로 로봇의 장기 공간 이해력을 평가하는 실환경 벤치마크",
+      "summary": "같은 공간에서 반복 운용되는 로봇이 사용자 활동에 따른 물체 배치 변화를 학습하는 능력을 검증하기 위해, 2개 방·180개 시계열 세션·362개 객체 인스턴스로 구성된 실환경 벤치마크 'Seasoned Place'가 공개됐다. 객체 상태와 변화 원인이 된 활동을 장기 이력으로 연결해 공간 이해력을 측정한다.",
+      "insight": "장기 환경 변화를 스스로 학습하는 로봇이 정적 공간 매핑과 반복 배치 관리 업무를 대체할 가능성이 커지지만, 현업 엔지니어는 작업 환경 변화의 예외 규칙 정의, 상태 변화 로그 검증, 장기 운용 중 계측 신뢰성 점검을 주도해야 한다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.41439v1"
+        }
+      ],
+      "rawTitles": [
+        "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots"
+      ]
+    },
+    {
+      "id": "20261227-1242-7",
+      "date": "2026-12-27",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "로보틱스·정밀조작",
+      "title": "ProDigi: 평행 그리퍼를 넘어 팔·손·몸통 다관절을 협응하는 에이전틱 로봇 정책",
+      "summary": "기존 LLM 기반 로봇 에이전트 정책이 주로 평행 그리퍼에 집중된 한계를 넘어, 팔·손·몸통의 다중 관절을 협응해야 하는 정교한 조작(dexterous manipulation)으로 에이전틱 정책을 확장하는 'ProDigi'가 제안됐다. 시각 피드백을 반영해 다관절 움직임을 계획·적응하는 범위를 넓히는 시도다.",
+      "insight": "LLM 에이전틱 정책이 다관절 작업 계획과 티칭 자동화로 확장되며 수동 로봇 프로그래밍 수요를 압박하겠지만, 현업 엔지니어는 관절 간 충돌·토크 안전 경계조건 설계, 조립 공차 검증, 실장비 동작 신뢰성 평가에서 필수 역할을 수행하게 된다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.41434v1"
+        }
+      ],
+      "rawTitles": [
+        "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies"
+      ]
+    },
+    {
+      "id": "20261227-1242-8",
+      "date": "2026-12-27",
+      "category": "finance",
+      "type": "news",
+      "tag": "가상화폐",
+      "title": "CoinDesk \"비트코인 범죄 탐지 AI 모델, 실제 성능은 이론·논문보다 크게 못 미쳐\"",
+      "summary": "CoinDesk는 비트코인 범죄자를 포착하기 위해 구축된 AI 모델들이 논문이나 서류상의 성능보다 실제 환경에서는 훨씬 떨어진다고 보도했다. 가상화폐 보안과 범죄 탐지 영역에서 AI 모델의 이론 지표와 실전 성능 간 괴리에 주의가 필요함을 보여준다.",
+      "insight": "가상화폐 보안·규제 대응 테마를 평가할 때는 AI 탐지 솔루션의 학술 성능 지표보다 실전 오탐·미탐 검증 역량과 기존 모니터링 체계와의 결합 수준을 핵심 기준으로 삼아야 한다.",
+      "sources": [
+        {
+          "label": "CoinDesk",
+          "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are"
+        }
+      ],
+      "rawTitles": [
+        "AI models built to catch bitcoin criminals look far better on paper than they are"
+      ]
+    },
+    {
+      "id": "20261227-1242-9",
+      "date": "2026-12-27",
+      "category": "finance",
+      "type": "paper",
+      "tag": "가상화폐",
+      "title": "무기한 선물 자동자산감축(ADL), 리스크 증가 없이 얼마나 공정할 수 있는가",
+      "summary": "가격 급변으로 손실 포지션 청산이 지연될 때 거래소가 이익 포지션을 강제 종료해 손실을 보전하는 무기한 선물(perpetual futures)의 자동자산감축(ADL) 제도를 다룬 연구다. 시스템 리스크를 키우지 않는 범위에서 어떤 계좌를 얼마나 감축할지 결정하는 공정성과 리스크 간 상충 관계를 분석한다.",
+      "insight": "무기한 선물 거래소의 ADL 배분 규칙은 급변동 국면에서 수익 포지션의 실현 가능성과 거래소 신뢰도에 직결되므로, 파생상품 참여자는 거래소별 강제 감축 우선순위와 손실 분담 구조를 리스크 프리미엄에 반영해야 한다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.40535v1"
+        }
+      ],
+      "rawTitles": [
+        "How Fair Can Auto-Deleveraging Be Without Increasing Risk?"
+      ]
+    },
+    {
+      "id": "20261227-1242-10",
+      "date": "2026-12-27",
+      "category": "finance",
+      "type": "paper",
+      "tag": "주식",
+      "title": "수익률이 비슷하면 보유 종목도 비슷할까? 부분 소속 모델로 본 미국 뮤추얼펀드 326개 비교",
+      "summary": "미국 34개 운용사 326개 뮤추얼펀드 포트폴리오를 대상으로, 월별 수익률에서 잠재 프로파일과 소속 가중치를 추정하는 부분 소속(PM) 모델을 적용해 보유 종목 유사도가 높은 펀드를 판별할 수 있는지 연구했다. 수익률 패턴만으로 펀드 간 보유 중복과 동료군을 식별하려는 퀀트 접근법이다.",
+      "insight": "보유 종목 공시 시차가 존재하는 시장에서 수익률 기반 유사도 추정이 정교해지면, 펀드 간 숨겨진 쏠림 리스크 파악과 포트폴리오 분산·대체 펀드 선별의 실효성이 높아질 수 있다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.41277v1"
+        }
+      ],
+      "rawTitles": [
+        "Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds"
       ]
     },
     {
