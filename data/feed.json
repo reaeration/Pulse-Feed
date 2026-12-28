@@ -1,6 +1,125 @@
 {
-  "updatedAt": "2026-12-27T12:42:44.170048+09:00",
+  "updatedAt": "2026-12-28T10:46:57.191676+09:00",
   "items": [
+    {
+      "id": "20261228-1046-1",
+      "date": "2026-12-28",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "반도체·지정학",
+      "title": "트럼프, 대만 침공 위험 경고 속 '대중 반도체 수출 통제법' 거부권 없이 법제화 용인",
+      "summary": "도널드 트럼프 당선인이 공화당 의원들에게 강력한 반도체 수출 통제가 자칫 제3차 세계대전이나 중국의 대만 침공을 촉발할 수 있다고 경고하면서도, 해당 법안에 대해 거부권을 행사하지 않고 서명 없이 10일 후 자동 법제화되도록 둘 방침을 밝혔습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+        },
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+        }
+      ],
+      "rawTitles": [
+        "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+        "Trump says he will let export-control bill become law without his signature"
+      ]
+    },
+    {
+      "id": "20261228-1046-2",
+      "date": "2026-12-28",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "AI 안전·보안",
+      "title": "구글, 제미나이(Gemini)에 암호 체계 약화 및 해독 악용 방지 가드레일 도입",
+      "summary": "구글이 자사 첨단 파운데이션 모델인 제미나이가 기존 암호화 체계를 무력화하거나 공격에 악용되는 것을 선제 차단하기 위한 전용 안전 가드레일을 추가 적용했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+        }
+      ],
+      "rawTitles": [
+        "Google says it’s adding guardrails to prevent Gemini from weakening cryptography"
+      ]
+    },
+    {
+      "id": "20261228-1046-3",
+      "date": "2026-12-28",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "사이버 보안",
+      "title": "아태 지역 연말 사이버 비상… AI 기반 중국 결제 부문 공격 및 대규모 유출 확산",
+      "summary": "AI를 활용한 지능형 공격이 중국의 결제 부문을 강타하고 아시아·태평양 전역에서 수백만 명의 개인정보 침해 사고가 잇따르면서 연말 사이버 보안 경계 수준이 최고조에 달했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+        }
+      ],
+      "rawTitles": [
+        "Asia-Pacific ends 2026 on high cyber alert"
+      ]
+    },
+    {
+      "id": "20261228-1046-4",
+      "date": "2026-12-28",
+      "category": "kr-policy",
+      "type": "news",
+      "tag": "AI 기본법·노동",
+      "title": "AI 기본법 보완 입법 착수… 'AI 도입으로 일자리 감축 시 고용 분담금 부과' 논의",
+      "summary": "국회와 정부를 중심으로 제정 AI 기본법의 후속 보완책으로서, 기업이 AI 시스템 도입으로 인간 일자리를 대폭 줄일 경우 사회적 안전망 재원을 위한 분담금을 부과하는 방안이 본격 논의되고 있습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnV21MLWh1S0hhUHVDNU15OW9kOEd6VXk3SUdzbjZhel9DRmppQzdFN0kwX25xQkFybG9UdjlvcjhzbHZUVnZoRVZ5el9LMGg4MFVmdVNoY21wZw?oc=5"
+        }
+      ],
+      "rawTitles": [
+        "AI 기본법 보완…\"일자리 줄이면 분담금\" - 브릿지경제"
+      ]
+    },
+    {
+      "id": "20261228-1046-5",
+      "date": "2026-12-28",
+      "category": "engineering",
+      "type": "news",
+      "tag": "제조 계측·품질",
+      "title": "2026 글로벌 제조 계측 결산: 자율공장의 핵심 경쟁력, 생산 속도에서 '실시간 정밀 계측'으로 이동",
+      "summary": "수십 년간 이어진 생산 속도와 대량 생산 중심의 패러다임이 한계에 부딪히며, 완전 자율 스마트 팩토리의 성패는 단순 산출량이 아닌 인라인 정밀 계측과 품질 검증 정확도에 의해 결정된다는 산업적 합의가 2026년 결산으로 확인되었습니다.",
+      "insight": "단순 외관 검사와 정형화된 품질 측정 공정은 AI 기반 광학 계측 시스템으로 급격히 자동화되고 있으나, 복합 열·응력 환경에서 센서 노이즈를 필터링하고 계측 오차의 물리적 인과관계를 보정하는 도메인 엔지니어의 역할은 더욱 필수적입니다.",
+      "sources": [
+        {
+          "label": "Metrology News",
+          "url": "https://metrology.news/2026-manufacturing-metrology-year-in-review/"
+        }
+      ],
+      "rawTitles": [
+        "2026 Manufacturing Metrology Year in Review"
+      ]
+    },
+    {
+      "id": "20261228-1046-6",
+      "date": "2026-12-28",
+      "category": "finance",
+      "type": "news",
+      "tag": "주식",
+      "title": "산타 랠리 기대감과 반도체 수출 통제 우려 충돌… 월가, 기술주 외 분산 포트폴리오 구축",
+      "summary": "연말 뉴욕 증시의 산타 랠리 기대감 속에서도 미 의회의 초당적 대중 반도체 수출 규제 입법 충격이 맞물리자, 기관 투자자들이 고평가 테크주 집중도를 낮추고 비기술주 섹터로 포트폴리오 분산을 확대하고 있습니다.",
+      "insight": "반도체 하드웨어 공급망에 대한 추가 규제 리스크가 주가에 반영됨에 따라 AI 빅테크의 단기 밸류에이션 변동성이 커질 수 있으므로 비기술 방어주 및 실적 기반 배당주로의 포트폴리오 리밸런싱이 유효합니다.",
+      "sources": [
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html"
+        }
+      ],
+      "rawTitles": [
+        "Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio"
+      ]
+    },
     {
       "id": "20261227-1242-1",
       "date": "2026-12-27",
