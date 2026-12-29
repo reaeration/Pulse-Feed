@@ -1,6 +1,82 @@
 {
-  "updatedAt": "2026-12-28T10:46:57.191676+09:00",
+  "updatedAt": "2026-12-29T13:03:41.060152+09:00",
   "items": [
+    {
+      "id": "20261229-1303-2",
+      "date": "2026-12-29",
+      "category": "engineering",
+      "type": "news",
+      "tag": "뉴로모픽 컴퓨팅",
+      "title": "인간의 뇌를 모방한 '아날로그·뉴로모픽 칩', 2027년 소비자가전 및 엣지 디바이스 상용화 임박",
+      "summary": "극소량의 전력으로 방대한 연산을 처리하는 인간의 뇌 신경망 구조를 모방한 뉴로모픽 컴퓨터 칩이 연구실을 벗어나 2027년 본격적인 소비자 시장 진입을 앞두고 있다.",
+      "insight": "저전력 엣지 AI 도입이 가속화되면서 현업 엔지니어는 고비용 GPU 의존도를 낮출 수 있으나, 비선형 아날로그 회로 특성에 따른 도메인별 오차 검증과 경계조건 모델링의 신뢰성 확보가 새로운 과제로 대두될 전망이다.",
+      "sources": [
+        {
+          "label": "IEEE Spectrum AI",
+          "url": "https://spectrum.ieee.org/neuromorphic-gadgets"
+        }
+      ],
+      "rawTitles": [
+        "Brain-Like Computing Is Coming to Consumers in 2027"
+      ]
+    },
+    {
+      "id": "20261229-1303-3",
+      "date": "2026-12-29",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "로보틱스·VLM",
+      "title": "CRANE: 단일 손목 카메라와 데모 시연만으로 파인튜닝 없이 작동하는 VLM 로봇 제어 프레임워크",
+      "summary": "대규모 시연 데이터셋과 복잡한 파인튜닝이 요구되는 기존 비전-언어-액션(VLA) 모델의 한계를 극복하기 위해, 기성 VLM과 단 한 개의 데모 시연만으로 로봇을 제어하는 훈련 프리(Training-Free) 대안인 CRANE이 발표됐다.",
+      "insight": "현장 엔지니어는 커스텀 로봇 데이터 구축 비용을 대폭 절감할 수 있는 반면, 시연 환경 변화에 따른 카메라 캘리브레이션 오차 및 실시간 물리 제어의 한계를 보완하기 위한 도메인 레벨의 안전 검증 경계 설정이 필수적이다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.42946v1"
+        }
+      ],
+      "rawTitles": [
+        "CRANE: Training-Free Robot Manipulation with a VLM Agent, One Wrist Camera, and One Demonstration per Object"
+      ]
+    },
+    {
+      "id": "20261229-1303-4",
+      "date": "2026-12-29",
+      "category": "finance",
+      "type": "news",
+      "tag": "가상화폐",
+      "title": "지중해·중동 지정학적 리스크 속 두바이 크프토 시장 및 비트코인 자금 흐름 동향",
+      "summary": "이란 전쟁 여파로 두바이의 크립토 산업이 일시적 타격을 입었으나 거래소 자금 유입은 수주 만에 회복세를 보였으며, 향후 유가와 미국 제재가 주요 변수로 작용할 전망이다.",
+      "insight": "지정학적 충격에 따른 온체인 자금 흐름의 변동성이 커지고 있어, 실시간 유동성 모니터링과 매크로 변수를 결합한 위험 관리 체계 구축이 필수적이다.",
+      "sources": [
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html"
+        }
+      ],
+      "rawTitles": [
+        "The Iran war tested crypto. Here's how Dubai and bitcoin fared"
+      ]
+    },
+    {
+      "id": "20261229-1303-5",
+      "date": "2026-12-29",
+      "category": "finance",
+      "type": "news",
+      "tag": "채권·금리",
+      "title": "도널드 트럼프, 연방준비제도(Fed)를 향해 '국내 최대의 적' 지칭하며 금리 인하 거듭 압박",
+      "summary": "도널드 트럼프 미국 대통령이 연방준비제도가 국가 경제의 가장 위험한 적이라고 비판하며 공격적인 금리 인하를 촉구하는 발언을 내놓았다.",
+      "insight": "통화정책 독립성을 둘러싼 정치적 마찰이 심화되면서 단기 국채 금리 및 채권 시장의 변동성이 확대될 가능성에 대비한 듀레이션 분산 전략이 요구된다.",
+      "sources": [
+        {
+          "label": "CNBC Finance",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+        }
+      ],
+      "rawTitles": [
+        "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates"
+      ]
+    },
     {
       "id": "20261228-1046-1",
       "date": "2026-12-28",
