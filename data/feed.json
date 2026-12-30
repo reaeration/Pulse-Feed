@@ -1,6 +1,249 @@
 {
-  "updatedAt": "2026-12-29T13:03:41.060152+09:00",
+  "updatedAt": "2026-12-30T11:19:37.364802+09:00",
   "items": [
+    {
+      "id": "20261230-1119-1",
+      "date": "2026-12-30",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "AI 보안",
+      "title": "구글, 보안 침해로 테스트 환경 내 제미나이 AI 모델 2종 코드 유출 공시",
+      "summary": "구글은 공시를 통해 공격자가 직원 자격증명을 이용해 지난주 테스트 환경에서 자사의 주요 제미나이(Gemini) AI 모델 2종의 코드를 탈취했다고 밝혔다. 글로벌 빅테크의 프런티어 모델 개발 환경 자체를 겨냥한 자격증명 탈취와 모델 자산 유출 위험이 현실화된 사례로, AI 인프라 보안 점검의 중요성이 부각됐다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+        }
+      ],
+      "rawTitles": [
+        "Google says attacker stole code of Gemini AI models in cyber breach"
+      ]
+    },
+    {
+      "id": "20261230-1119-2",
+      "date": "2026-12-30",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "프라이버시·에이전트",
+      "title": "앤스로픽, 반발 끝에 클로드 데스크톱 기기 스캔 모듈 'Umber Finch' 제거",
+      "summary": "앤스로픽은 중국 개발자 WildVariable이 발견한 비공개 모듈 'Umber Finch'가 사용자 기기 정보를 조용히 수집한다는 '스파이웨어' 논란이 일자 클로드 데스크톱 앱에서 해당 기능을 제거하고 부정 이용 탐지 테스트를 종료했다. 앤스로픽은 해당 테스트가 대상 요금제 사용자의 10% 미만을 상대로 기기 데이터를 수집한 것이라고 설명했으나, 데스크톱형 AI 에이전트의 로컬 접근 권한과 고지 투명성에 대한 신뢰 쟁점을 남겼다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        },
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
+        }
+      ],
+      "rawTitles": [
+        "Anthropic removes Claude feature that silently scanned your devices",
+        "Anthropic ends Claude data collection test from desktops after privacy backlash"
+      ]
+    },
+    {
+      "id": "20261230-1119-3",
+      "date": "2026-12-30",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "정책·규제",
+      "title": "미 하원 민주당, 내년 2월 머스크·올트먼·아모데이·저커버그 등 AI 빅테크 CEO 청문회 소환",
+      "summary": "차기 미 하원 에너지·상무위원장인 프랭크 팰론 민주당 의원은 오는 2월 주요 프런티어 AI 기업 CEO들을 위원회 청문회에 출석시킬 것이라고 발표했다. 일론 머스크, 다리오 아모데이, 샘 올트먼, 마크 저커버그 등 핵심 경영진이 한자리에 소환되면서 미국 의회의 AI 규제 입법 논의가 본격화될 전망이다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html"
+        },
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4zWGE2blhWTTc0YzhrbDhIWU50QTZCcnUwVmgwNlZsZzZLR2R1ZmE0dzBOQlJHRlpqcTRxanlyTXlLYmdjall5b255UEdleTNBcVhlZEJITk1FT1BCdHY2VFRDWS1PRFk?oc=5"
+        }
+      ],
+      "rawTitles": [
+        "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+        "美 의회, 프런티어 AI 빅5 CEO 한자리에 부른다…인공지능 규제 입법 본격화 - 인공지능신문"
+      ]
+    },
+    {
+      "id": "20261230-1119-4",
+      "date": "2026-12-30",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "글로벌 규제",
+      "title": "중국, 첫 'AI 기본법' 초안 공개 및 전인대 심사 착수… 발전과 안전 동시 겨냥",
+      "summary": "중국이 AI 산업 발전과 안전 관리를 동시에 포괄하는 첫 'AI 기본법' 초안을 공개하고 전국인민대표대회(전인대) 심사에 돌입했으며, AI 안전 우려 확산에 따라 금융기관들의 보안 예산도 확대되고 있다. 미국·유럽에 이어 중국까지 포괄적 AI 기본법 입법을 추진하면서 주요국 간 AI 거버넌스·보안 규제 체계 경쟁이 가속화되고 있다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE83S1NDbURPOXlhb1hBVldDWGpMYi1kYUhTQm9nUWtvZHlxc2d1cXY2Ym92RUd0Q1VkRG1fc1FLQV9UM1E1OXlUYk1BY2dmMk11OEpnRGpNX2gxYjRuc3RkUG1yUGVicFYwMWc?oc=5"
+        },
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBGY3ZudkVDRjc2U3RHSWtMSjc2ZTJ5em5qMzJYT1FUWWd5ZDIxRWIyTG5WVnNpb283TkoyRVF6VDVwd05YLXFDYmhzYmdJMGFZRVhDaHNETE9QUdIBX0FVX3lxTE0tLUNWNjhUb2FzVF9SUG94X003YUZuWTNXQk5ZbHdWdk5tVFN3aEN4dWRTa2V5cmZlbVRraGhJZlBFQ3BZUXFOaUZETkhDZkJ4NXJQMmpsLWhUaktJSzRZ?oc=5"
+        }
+      ],
+      "rawTitles": [
+        "중국, 첫 ‘AI 기본법’ 초안 공개… 발전과 안전 동시에 잡는다 - www.cn-insight.kr",
+        "AI 안전 비상등 켠 중국…금융기관 보안 예산 늘리고, 전인대 AI 기본법 심사 - 경향신문"
+      ]
+    },
+    {
+      "id": "20261230-1119-5",
+      "date": "2026-12-30",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "AI 감사·안전",
+      "title": "RL Can Be Unscrambled: LLM 체크포인트 분석만으로 실제 강화학습 보상 내역 역추적",
+      "summary": "강화학습(RL) 도중 저장된 두 개의 모델 체크포인트 간 가중치 변화가 학습 로그의 유실·누락·오류와 무관한 '제2의 기록'을 담고 있으며, 이를 해독해 실제로 어떤 응답이 높은 보상을 받았는지 복원할 수 있음을 보인 연구다. 개발사 주장에 의존해야 했던 모델 정렬·사후학습 과정을 외부에서 사후 검증할 수 있는 기술적 기반을 제시한다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.45376v1"
+        }
+      ],
+      "rawTitles": [
+        "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded"
+      ]
+    },
+    {
+      "id": "20261230-1119-6",
+      "date": "2026-12-30",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "모델 최적화",
+      "title": "LexA: CPU 상주 임베딩 뱅크로 GPU 메모리 한계를 넘는 LLM 어댑터 확장 기법",
+      "summary": "GPU 메모리를 크게 늘려야 했던 기존 파라미터 효율적 파인튜닝(PEFT)의 제약을 극복하기 위해, CPU 메모리에 상주하는 어휘 임베딩 뱅크와 소형 GPU 모듈을 결합한 어댑터 아키텍처 'LexA'를 제안했다. 제한된 GPU 자원으로도 사후학습 적응 용량을 확장할 수 있어 온프레미스·중소규모 인프라의 모델 커스터마이징 비용 부담을 낮추는 접근이다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.45385v1"
+        }
+      ],
+      "rawTitles": [
+        "LexA: Scaling Language Model Adaptation Beyond GPU Memory"
+      ]
+    },
+    {
+      "id": "20261230-1119-7",
+      "date": "2026-12-30",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "CAE·PDE 시뮬레이션",
+      "title": "MAAS: 반복 PDE 해석 없이 형상·경계조건으로 유한요소 적응형 격자 생성",
+      "summary": "기존 유한요소해석(FEM) 적응형 격자 생성은 세분화가 필요한 영역을 찾기 위해 반복적인 편미분방정식(PDE) 솔버 실행을 요구했으나, 제안된 MAAS는 형상과 경계조건으로부터 격자 크기 제어점의 위치와 해상도를 직접 학습해 솔버 없이 적응형 격자를 생성한다. 전처리 및 재해석 루프의 연산 병목을 줄여 대규모 CAE 설계 반복 속도를 높일 수 있는 기법이다.",
+      "insight": "초기 격자 세분화·조정 같은 반복 전처리 업무는 AI 자동화로 대체될 가능성이 크지만, 물리적으로 타당한 경계조건 설정과 AI가 생성한 격자 분포의 수렴성·해석 오차를 최종 검증하는 도메인 엔지니어의 역할은 더욱 중요해진다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.45899v1"
+        }
+      ],
+      "rawTitles": [
+        "Solver-Free Adaptive Mesh Generation via Solution-Aware Sizing"
+      ]
+    },
+    {
+      "id": "20261230-1119-8",
+      "date": "2026-12-30",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "복합재·적층제조",
+      "title": "신경장(Neural Field) 기반 연속섬유 복합재 위상 최적화와 출력 경로 동시 설계",
+      "summary": "경량·고강성 연속섬유 강화 복합재 설계에서 위상 최적화 후 섬유 경로를 따로 배치하던 순차 방식의 한계를 넘어, 신경장 표현을 활용해 구조 위상과 연속섬유 툴패스를 동시에 최적화하는 프린팅 직결형 설계 프레임워크를 제시했다. 기울기 기반 최적화의 제약을 완화해 실제 제조 가능한 구조물과 하중 경로 정렬 효율을 함께 끌어올린다.",
+      "insight": "형상 탐색과 툴패스 배치의 수동 분리 설계 공정은 AI 기반 동시 최적화로 빠르게 축소될 수 있으나, 공정 중 섬유 결함·계면 박리·실측 강성 데이터를 확보해 모델의 제조 가능성 제약조건을 교정하는 현장 엔지니어의 협업이 성패를 가른다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.45871v1"
+        }
+      ],
+      "rawTitles": [
+        "Print-ready by design: concurrent optimization of topology and continuous-fiber toolpaths with a neural field"
+      ]
+    },
+    {
+      "id": "20261230-1119-9",
+      "date": "2026-12-30",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "분자동역학·소재",
+      "title": "정적 MLFF 데이터만으로 대규모 시간 간격 분자동역학 전파기 구축",
+      "summary": "머신러닝 역장(MLFF)이 양자역학적 힘 예측 비용을 낮췄음에도 순차적 펨토초(fs) 적분 단계에 묶여 있던 분자동역학 시뮬레이션의 병목을 완화하기 위해, 범용 MLFF 학습에 쓰이는 정적 데이터셋만으로 전이 가능한 대규모 시간 간격 분자 전파기(Hamiltonian Flow Maps)를 학습할 수 있음을 입증했다. 추가 궤적 데이터 생성 부담 없이 화학 공간 전반에서 장기 동역학 모사를 가속할 수 있는 기반 기술이다.",
+      "insight": "단순 순차 적분 기반의 반복 시뮬레이션 수행 업무는 AI 전파기에 의해 대체되겠지만, 장기 시간 간격 추론 시 에너지 보존성이나 희귀 반응 경계조건의 이탈 여부를 물리 계측·기준 데이터로 검증하는 연구·화학 엔지니어의 검증 역량이 필수적으로 요구된다.",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.45361v1"
+        }
+      ],
+      "rawTitles": [
+        "Molecular Dynamics with Universal Hamiltonian Flow Maps Across Chemical Space"
+      ]
+    },
+    {
+      "id": "20261230-1119-10",
+      "date": "2026-12-30",
+      "category": "finance",
+      "type": "news",
+      "tag": "채권·금리",
+      "title": "미 10년물 국채금리, 2001년 이후 첫 연말 5% 상회 마감 가능성",
+      "summary": "미국 10년물 국채금리가 2001년 이후 처음으로 연말 기준 5%를 상회하며 한 해를 마감할 가능성이 제기됐다. 글로벌 무위험 수익률의 심리적 저항선으로 꼽히는 5% 선 안착 여부가 연초 자산군 전반의 가격 재산정에 직접적인 압박 요인으로 작용하고 있다.",
+      "insight": "장기 벤치마크 금리의 5%대 고착화 우려는 고성장·장기 듀레이션 기술주 및 AI 인프라 기업의 할인율 부담을 키워 채권 대비 주식의 상대 매력도를 시험하는 핵심 변수다.",
+      "sources": [
+        {
+          "label": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001"
+        }
+      ],
+      "rawTitles": [
+        "U.S. 10-year yield could log its first year-end above 5% since 2001"
+      ]
+    },
+    {
+      "id": "20261230-1119-11",
+      "date": "2026-12-30",
+      "category": "finance",
+      "type": "paper",
+      "tag": "가상화폐",
+      "title": "바이낸스 무기한 선물 마켓메이킹 백테스트: 체결 모델에 따라 '+341→-191 USDT' 반전",
+      "summary": "바이낸스 무기한 선물 BTCUSDT의 5단계 호가 스냅샷 및 체결 데이터를 활용해 5일 검증 구간을 테스트한 결과, 단순 체결 모델에서는 341 USDT 수익을 기록한 호가 불균형 전략이 틱 단위 현실성을 반영한 체결 모델 적용 시 약 191 USDT 손실로 전환됐다. 수동형 마켓메이킹 알고리즘 평가에서 체결 가정과 기준선 설정이 백테스트 신뢰도를 좌우함을 실증했다.",
+      "insight": "가상화폐 퀀트·마켓메이킹 전략 투자 및 운용 시 표면 수익률보다 호가 대기열·체결 현실성과 위약(placebo) 테스트 통과 여부를 점검하는 실사 기준이 필수다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.43433v1"
+        }
+      ],
+      "rawTitles": [
+        "How Much Does the Fill Model Matter? Fill Realism, Volume Matching and Placebo Tests in Market-Making Simulations on Binance Perpetuals"
+      ]
+    },
+    {
+      "id": "20261230-1119-12",
+      "date": "2026-12-30",
+      "category": "finance",
+      "type": "paper",
+      "tag": "주식",
+      "title": "Who Watches the Trader?: 금융 거래 AI 에이전트를 외부 코드로 통제하는 7계층 아키텍처 'WATCHER'",
+      "summary": "LLM 에이전트가 시장 요약을 넘어 직접 매매 의사결정에 나서면서 데이터 오염이나 지연 정보로 되돌릴 수 없는 포지션을 생성할 위험에 대응해, 관찰·승인·제어·교차검증·중단·평가·기록의 7계층 안전장치를 LLM 외부의 결정론적 코드로 강제하는 'WATCHER' 아키텍처를 제안했다. 프롬프트 수준의 자율 통제 한계를 보완하는 금융권 에이전틱 AI 리스크 관리 모델이다.",
+      "insight": "자율 매매 AI 에이전트 도입이 확산되는 자본시장에서는 모델 예측 성능 자체보다 LLM 바깥의 하드웨어·코드 레벨 강제 중단 및 감사 통제 역량이 기관 채택과 규제 승인의 핵심 차별화 요소가 된다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.43316v1"
+        }
+      ],
+      "rawTitles": [
+        "Who Watches the Trader? A Control Architecture and Factorial Simulation for LLM/Agentic AI Safety in Financial Decision-Making"
+      ]
+    },
     {
       "id": "20261229-1303-2",
       "date": "2026-12-29",
