@@ -1,6 +1,221 @@
 {
-  "updatedAt": "2026-12-30T11:19:37.364802+09:00",
+  "updatedAt": "2026-12-31T11:01:00.309482+09:00",
   "items": [
+    {
+      "id": "20261231-1101-1",
+      "date": "2026-12-31",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "AI 인프라",
+      "title": "엔비디아 지원으로 급성장한 네오클라우드 업계, 2027년 격변 우려",
+      "summary": "엔비디아 칩을 매입해 AI 모델 기업에 연산 자원을 임대하는 코어위브(CoreWeave)·크루소·람다·네비우스 등 네오클라우드 기업들이 그동안 엔비디아의 대규모 지원을 바탕으로 성장했으나, 이제 지원 불확실성 속에 험난한 2027년을 맞을 수 있다는 분석이 제기됐다. 연산 임대 생태계의 자금 조달 구조가 엔비디아에 크게 의존해 온 만큼 후속 투자·지원 축소 여부가 AI 인프라 시장의 핵심 변수로 부상했다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing"
+        }
+      ],
+      "rawTitles": [
+        "Nvidia funded an explosion of AI companies — now it might leave them hanging"
+      ]
+    },
+    {
+      "id": "20261231-1101-2",
+      "date": "2026-12-31",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "제품·서비스",
+      "title": "구글, 픽셀 10·11 카메라 AI 기능 '카메라 코치' 1월 말 전격 제거",
+      "summary": "구글이 지난해 픽셀 10 출시 당시 전면에 내세웠던 사진 촬영 보조 AI 기능 '카메라 코치(Camera Coach)'를 폐기한다고 이용자들에게 이메일로 통보했다. 이에 따라 오는 1월 31일부터 픽셀 10 및 픽셀 11 기기의 카메라 앱에서 해당 기능이 자동 제거될 예정이며, 출시 초기 강조했던 소비자용 AI 기능의 지속성 문제가 다시 도마에 올랐다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+        }
+      ],
+      "rawTitles": [
+        "Google pulls yet another Pixel AI feature that it hyped at launch"
+      ]
+    },
+    {
+      "id": "20261231-1101-3",
+      "date": "2026-12-31",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "BCI·미래직업",
+      "title": "MIT 테크 리뷰, 미래 직종으로 '신경 임플란트 트레이너' 조명",
+      "summary": "MIT 테크놀로지 리뷰가 근위축성측삭경화증(ALS)으로 언어 장애를 겪는 환자의 언어 운동 피질에 미세전극 어레이 4개를 이식한 뒤 84회에 걸친 훈련 세션을 수행한 니콜라스 카드의 사례를 집중 조명했다. 뇌-컴퓨터 인터페이스(BCI) 기반 신경 임플란트가 실제 임상 현장에 확산되면서 기기와 환자의 신경 신호를 조율하는 전문 직군이 새롭게 부상하고 있음을 보여준다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "MIT Tech Review",
+          "url": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/"
+        }
+      ],
+      "rawTitles": [
+        "Job titles of the future: Neural implant trainer"
+      ]
+    },
+    {
+      "id": "20261231-1101-4",
+      "date": "2026-12-31",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "최적화·학습",
+      "title": "Toner: 입력 기하학을 반영해 Muon·AdamW 옵티마이저를 개선하는 경량 기법",
+      "summary": "트랜스포머 레이어 입력은 소수 방향으로 성분이 집중되는 강한 이방성(anisotropy)을 보이지만, Muon과 AdamW 같은 기존 사전학습 옵티마이저는 이러한 입력 기하학을 명시적으로 반영하지 않는다. 연구진은 각 레이어 입력의 이동 2차 모멘트를 활용해 업데이트를 구성하는 경량 전조건화(preconditioning) 규칙 'Toner'를 제안해 최적화 구조의 한계를 보완했다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.47176v1"
+        }
+      ],
+      "rawTitles": [
+        "Toner: Improving Muon and AdamW with Input Geometry"
+      ]
+    },
+    {
+      "id": "20261231-1101-5",
+      "date": "2026-12-31",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "생성모델 이론",
+      "title": "조건부 플로우 매칭에서 학습 데이터 암기를 벗어나는 개입 조건 규명",
+      "summary": "유한 학습 데이터셋에서 정확 조건부 플로우 매칭(exact conditional flow matching)의 결정론적 흐름은 거의 확실하게 학습 샘플을 그대로 재현하는 암기 현상을 보인다. 이 논문은 레이블 노이즈, 분류기 자유 가이던스(CFG), 조합적 생성 등의 개입이 어느 조건에서 생성 결과물을 학습 데이터셋 바깥으로 이동시키는지 이론적으로 분석했다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.47173v1"
+        }
+      ],
+      "rawTitles": [
+        "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching"
+      ]
+    },
+    {
+      "id": "20261231-1101-6",
+      "date": "2026-12-31",
+      "category": "kr-policy",
+      "type": "news",
+      "tag": "AI기본법",
+      "title": "과기정통부, AI기본법 대응 '고영향 AI 검·인증' 기준 안내서 배포",
+      "summary": "과학기술정보통신부가 인공지능기본법 시행에 맞춰 고영향 AI의 신뢰성 검·인증 기준을 구체화한 안내서를 마련해 배포하고 기업 자율 검증 지원에 나섰다. 해당 안내서는 판단 근거 제시와 인간 감독 여부 등 고영향 AI 점검 항목을 명시해, 국내 AI 기업들의 법령 준수 기준과 실무 검증 절차를 구체화했다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5pZmk0ZWpHakhBbi1PSGdkWVpWNmVEcDczOWt1UDl5Q3VrNVZHSkRGVVBtWkFJRmRPVHVUdUsza2ZYUnJpMkhtdldvbEsyQzd0alhiaEp4ZFpWSVNxbGNFNUtvS2ZUbHhtQng4?oc=5"
+        },
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91QXZRV3VGVERRVUFBRFRqakZOeWtHbW1CSF96SllWdWFPZnp0SjlhOGdtUmZQTHdtSl9pT216c3pYYTlrZnpYTzVUbmJOZ2tpbEdldWRB?oc=5"
+        },
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB4UnZvdWdvZFRkenk5SHBMMGc4YllDellRQ3Nra2ZIN1JDUEZtV2dEaDVwQlhqTHdWc3RyaVd5cnlHc3VZd3kzN0NnNGxLVnBHbjNhQjNremVqX09CdEM1OVR5emY?oc=5"
+        },
+        {
+          "label": "Google News KR AI 법·규제",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1iYU5lb1VEclVwMmRrb19CNFdoaWhwQks1S094UE5VQlZRRWpVM0g3UkRkXzNzWmpIWndJcU10NS0zSFpXb0xULU5EdGJXSWl0Zmc?oc=5"
+        }
+      ],
+      "rawTitles": [
+        "과기정통부, 인공지능기본법 대응 ‘고영향 AI 검·인증’ 안내서 배포 - 보안뉴스",
+        "과기정통부, 고영향 AI 신뢰성 검·인증 기준 마련…기업 자율 검증 지원 - 지디넷코리아",
+        "정부, AI기본법 내 ‘고영향AI’ 검·인증 기준 안내서 발간 - 디지털데일리",
+        "정부, 고영향 AI 검증 구체화…판단 근거·인간 감독도 점검 - 매일경제 마켓"
+      ]
+    },
+    {
+      "id": "20261231-1101-7",
+      "date": "2026-12-31",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "로보틱스·검증",
+      "title": "Selection Regret: 로봇 제어 정책 자동 평가기의 선택 손실 검증 기법",
+      "summary": "배포할 로봇 제어 정책을 자동 평가기로 선정할 때 기존처럼 3~8개 정책의 순위 상관계수만으로 평가기를 검증하면, 최우선 선택안이 실제로 최선인지와 오선택 비용이 얼마인지 파악할 수 없다. 연구진은 최종 선택안과 그로 인한 성능 손실(selection regret)을 함께 보고하는 의사결정 수준의 감사(audit) 체계를 제시했다.",
+      "insight": "자동 평가기가 로봇 정책 선정과 검증 공정을 대체하며 수동 평가 업무를 축소할 수 있지만, 오선택에 따른 현장 비용을 통제하려면 엔지니어가 도메인 기반 평가 기준과 실환경 계측 신뢰성 체계를 직접 검증해야 한다.",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.47170v1"
+        }
+      ],
+      "rawTitles": [
+        "Selection Regret: Validating Automatic Evaluators for Robot Policies"
+      ]
+    },
+    {
+      "id": "20261231-1101-8",
+      "date": "2026-12-31",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "시뮬레이션·로봇",
+      "title": "WoRV-0: 시뮬레이션 시연 학습으로 기억·추론 로봇 제어를 수행하는 9B VLM",
+      "summary": "RoboMME 벤치마크의 제로샷 성공률이 프론티어 모델 GPT-6 Astra에서 92.1%에 달한 반면 기존 오픈웨이트 로봇 제어 VLM 3종은 2.6~18.5%에 그치는 격차를 해소하기 위해, 시뮬레이션 시연으로 학습된 소형 9B VLM 'WoRV-0'가 공개됐다. 이 모델은 기억과 추론, 행동을 통합해 네이티브 로봇 제어를 수행한다.",
+      "insight": "시뮬레이션 시연 기반의 경량 VLM이 복합 추론 제어까지 수행하게 되면 수작업 로봇 티칭·제어 코딩 비중이 줄어드는 반면, 시뮬레이션과 실공정 간 경계조건 검증 및 센서 계측 정합성 확보에서 현업 엔지니어의 역할이 필수적으로 요구된다.",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.47164v1"
+        }
+      ],
+      "rawTitles": [
+        "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations"
+      ]
+    },
+    {
+      "id": "20261231-1101-9",
+      "date": "2026-12-31",
+      "category": "finance",
+      "type": "news",
+      "tag": "주식",
+      "title": "오라클, 오픈AI 추론용 브로드컴 맞춤형 칩 도입 위해 최대 157억 달러 조달 추진",
+      "summary": "CNBC가 인용한 디인포메이션 보도에 따르면 오라클이 브로드컴으로부터 최대 157억 달러 규모의 자금을 확보해 맞춤형 AI 칩을 매입한 뒤 오픈AI에 리스하는 방안을 추진 중이다. 이 맞춤형 프로세서가 도입되면 AI 추론 연산 영역에서 오픈AI의 엔비디아 의존도를 낮추는 계기가 될 수 있다.",
+      "insight": "AI 추론 인프라가 맞춤형 칩과 대규모 리스 금융 결합 모델로 다변화되면서 엔비디아 독점 구조에 대한 밸류에이션 재평가 압력이 커지고, 브로드컴·오라클 등 대안 공급망의 중장기 수혜 가시성이 부각된다.",
+      "sources": [
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
+        }
+      ],
+      "rawTitles": [
+        "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says"
+      ]
+    },
+    {
+      "id": "20261231-1101-10",
+      "date": "2026-12-31",
+      "category": "finance",
+      "type": "news",
+      "tag": "채권·금리",
+      "title": "FOMC 의사록 '추가 금리 인상' 매파 기조 확인… 2027년 인상 폭 전망 분열·나스닥 하락",
+      "summary": "미국 연방준비제도(Fed)가 공개한 12월 8~9일 FOMC 의사록에서 위원들이 추가 금리 인상을 전망하고 일부는 더 큰 폭의 인상에도 열려 있는 매파적 입장을 드러내자 나스닥 지수가 장중 저점까지 밀렸다. 예측시장 트레이더들은 2027년 금리 인상 폭을 두고 25bp, 50bp, 75bp 시나리오에 비슷한 확률을 부여하며 팽팽히 맞서고 있다.",
+      "insight": "연준의 예상보다 강한 긴축 기조와 2027년 금리 인상 경로의 높은 불확실성은 할인율 부담에 민감한 AI·기술 성장주의 밸류에이션과 채권 금리 변동성을 동시에 키우는 요인으로 작용한다.",
+      "sources": [
+        {
+          "label": "CNBC Finance",
+          "url": "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html"
+        },
+        {
+          "label": "CNBC Finance",
+          "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html"
+        },
+        {
+          "label": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low"
+        }
+      ],
+      "rawTitles": [
+        "Prediction market traders are split on rate outlook for 2027",
+        "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+        "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low"
+      ]
+    },
     {
       "id": "20261230-1119-1",
       "date": "2026-12-30",
