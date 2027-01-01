@@ -1,6 +1,220 @@
 {
-  "updatedAt": "2026-12-31T11:01:00.309482+09:00",
+  "updatedAt": "2027-01-01T11:18:51.872358+09:00",
   "items": [
+    {
+      "id": "20270101-1118-1",
+      "date": "2027-01-01",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "인프라·전력",
+      "title": "AI 데이터센터 전력 폭증 경고… 메타 루이지애나 프로젝트로 본 그리드 한계",
+      "summary": "메타가 루이지애나에 추진 중인 270억 달러 규모 AI 데이터센터가 뉴올리언스 시 전체 연간 사용량의 3배에 달하는 전력을 요구하면서, 현지 유틸리티 기업이 전력 공급을 위해 신규 가스 발전소 3기를 건설해야 하는 등 빅테크 AI 인프라의 전력망 장악 논란이 심화되고 있습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "The Verge AI",
+          "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids"
+        }
+      ],
+      "rawTitles": [
+        "2026’s biggest power play"
+      ]
+    },
+    {
+      "id": "20270101-1118-2",
+      "date": "2027-01-01",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "사이버보안",
+      "title": "NSA 등 미 안보 기관, 양자 컴퓨팅 대비 '포스트 양자 암호(PQC)' 긴급 전환 권고",
+      "summary": "미 국가안보국(NSA)을 필두로 한 주요 연방 기관들이 레거시 암호화 체계의 조기 무력화 위험에 대비해 기업과 기관의 포스트 양자 암호(PQC) 시스템 조기 전환을 촉구하는 긴급 지침을 발표했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html"
+        },
+        {
+          "label": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out"
+        }
+      ],
+      "rawTitles": [
+        "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
+        "U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out"
+      ]
+    },
+    {
+      "id": "20270101-1118-3",
+      "date": "2027-01-01",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "기초 과학",
+      "title": "기존 수학 체계를 벗어난 AI… 전문가들도 생소한 신규 수학적 원리 제시",
+      "summary": "고도화된 AI 모델들이 인간 연구자가 정립해 온 기존 공리계와 풀이 경로를 벗어나 독자적이고 파격적인 수학적 규칙 및 증명 방식을 도출하기 시작해 학계의 주목과 분석을 받고 있습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+        }
+      ],
+      "rawTitles": [
+        "AI is coming up with math that even experts find strange"
+      ]
+    },
+    {
+      "id": "20270101-1118-4",
+      "date": "2027-01-01",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "뇌-컴퓨터 인터페이스",
+      "title": "PANEA: 인컨텍스트 보정으로 추가 파인튜닝 없는 범용 신경 운동 디코더 구현",
+      "summary": "개인, 태스크, 생체 종마다 뇌 신경 기록 단위가 달라 기존 디코더가 매번 전이학습을 요구하던 한계를 넘어, 인컨텍스트 캘리브레이션만으로 미지의 뇌 신경 활동을 즉각 운동 출력으로 변환하는 범용 디코더 PANEA가 제안되었습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.49156v1"
+        }
+      ],
+      "rawTitles": [
+        "In-context calibration enables universal motor decoding across individuals, tasks and species"
+      ]
+    },
+    {
+      "id": "20270101-1118-5",
+      "date": "2027-01-01",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "기상 예측 AI",
+      "title": "Loocas: 수십억 파라미터 대신 가중치 순환 재사용으로 수치예보 수준을 달성한 기상 예측 모델",
+      "summary": "수억~수십억 개로 파라미터를 쌓는 기존 트랜스포머 기상 모델과 달리, 물리 방정식을 반복 적용하는 전통 수치모델의 원리를 차용해 단일 레이어 가중치를 반복 재사용(Looped)함으로써 연산량과 크기를 대폭 줄이면서도 높은 기상 예측 정확도를 확보했습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.49145v1"
+        }
+      ],
+      "rawTitles": [
+        "Loocas: a skillful small looped neural network for global weather forecasting"
+      ]
+    },
+    {
+      "id": "20270101-1118-6",
+      "date": "2027-01-01",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "휴머노이드 제어",
+      "title": "AnthroVLA: 인간 수준의 전신 조작·보행 협응(WBI)을 구현하는 로봇 제어 프레임워크",
+      "summary": "휴머노이드 로봇이 겪는 동작 끊김 현상과 보행 중 궤적 이탈을 해소하기 위해, 전신 좌표계를 공간적으로 협응시키고 연속적 시간 축에서 부드러운 궤적을 계획하는 인간 모사형 전신 지능 프레임워크 AnthroVLA를 제안했습니다.",
+      "insight": "복잡한 동역학 궤적 계획과 보행-조작 제어가 VLA 모델로 빠르게 종단간 대체되는 가운데, 현업 엔지니어는 물리적 충돌 한계선 설정 및 모터 토크·열적 안정성에 대한 하드웨어 경계조건 검증으로 제어 신뢰성을 확보해야 합니다.",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.49157v1"
+        }
+      ],
+      "rawTitles": [
+        "AnthroVLA: Towards Human-Like Whole-Body Intelligence"
+      ]
+    },
+    {
+      "id": "20270101-1118-7",
+      "date": "2027-01-01",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "엣지 로보틱스",
+      "title": "동적 메모리 예산에 맞춰 양자화 정밀도를 실시간 조절하는 온디바이스 VLA 배포 프레임워크",
+      "summary": "소프트웨어 정의 모바일 로봇이 임무 변화에 따라 가용 메모리가 바뀔 때, 추론 지연시간을 일정하게 유지하면서 민감 레이어에 맞춰 혼합 정밀도(Mixed Precision)를 적응형으로 할당해 작업 성공률 저하를 방지하는 온디바이스 프레임워크가 개발되었습니다.",
+      "insight": "임베디드 메모리 제약에 따른 수작업 양자화 튜닝은 자동화 모델로 대체되고 있으나, 산업 현장 환경별 실시간 지연시간 데드라인과 안전 인터락 요구조건을 규정하는 시스템 엔지니어의 역할은 여전히 필수적입니다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.49644v1"
+        }
+      ],
+      "rawTitles": [
+        "A Budget-Adaptive Deployment Framework for On-Device Vision-Language-Action Models with Mixed Precision"
+      ]
+    },
+    {
+      "id": "20270101-1118-8",
+      "date": "2027-01-01",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "의료 메카트로닉스",
+      "title": "최소 침습 수술을 위한 4자유도(4-DOF) 휴대용 로봇 조향 가이드와이어 시스템 및 팁 위치 예측 모델",
+      "summary": "미세 혈관 중재 시술을 위해 소형 구동 구조를 바탕으로 능동 조향이 가능한 4-DOF 휴대용 로봇 가이드와이어 시스템을 구축하고, 비선형 변형을 정밀하게 추정하는 기구학 모델링 및 실험적 검증을 제시했습니다.",
+      "insight": "미세 유연 관절의 비선형 굴곡 제어가 정밀 제어 모델로 자동화되는 추세지만, 실제 환자 혈관 내 접촉 마찰 계수 및 생체 조직의 변형 역학을 고려한 물리 모델 검증은 전통 의공학 엔지니어의 핵심 전문성으로 남습니다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.49597v1"
+        }
+      ],
+      "rawTitles": [
+        "Towards the Design and Modeling of a Portable Robotically Steerable Guidewire"
+      ]
+    },
+    {
+      "id": "20270101-1118-9",
+      "date": "2027-01-01",
+      "category": "finance",
+      "type": "news",
+      "tag": "가상화폐",
+      "title": "2026년 가상화폐 해킹 피해액 3배 급증… 연간 91억~100억 달러로 사상 최대 기록",
+      "summary": "2026년 한 해 동안 가상화폐 생태계에서 해킹과 탈취로 발생한 자금 손실이 91억 달러를 넘어 사상 최고치를 경신했으며, 메이저 거래소와 DeFi 프로토콜 전반으로 공격 범위가 확장되었습니다.",
+      "insight": "보안 익스플로잇 손실이 급증함에 따라 기관 투자자들의 온체인 수탁 프로토콜 감사 요구가 엄격해지고 보안 보험이 적용되지 않는 크립토 자산의 밸류에이션 할인이 심화될 전망입니다.",
+      "sources": [
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html"
+        }
+      ],
+      "rawTitles": [
+        "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion"
+      ]
+    },
+    {
+      "id": "20270101-1118-10",
+      "date": "2027-01-01",
+      "category": "finance",
+      "type": "news",
+      "tag": "채권·금리",
+      "title": "미 채권 시장 연말 급락 속 금리 급등… 관세 승인 및 지정학 긴장에 비트코인 등 위험자산 동반 충격",
+      "summary": "트럼프 행정부의 구리 관세 승인과 대이란 군사 조치 검토 등 지정학적·인플레이션 압박 속에 미국 채권 시장이 급락하며 수익률이 급등했고, 이로 인해 비트코인을 비롯한 주요 위험자산이 연말 동반 조정을 겪었습니다.",
+      "insight": "인플레이션을 자극하는 관세 조치와 국채 금리 급등세가 맞물리면서 거시적 긴축 완화 기대감이 후퇴해 금리 민감 고베타 자산에 대한 포지션 축소가 불가피합니다.",
+      "sources": [
+        {
+          "label": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/12/31/nye-day-massacre-bond-market-melts-down-hitting-bitcoin-as-trump-approves-copper-tariffs-mulls-iran-strikes"
+        }
+      ],
+      "rawTitles": [
+        "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes"
+      ]
+    },
+    {
+      "id": "20270101-1118-11",
+      "date": "2027-01-01",
+      "category": "finance",
+      "type": "paper",
+      "tag": "주식",
+      "title": "페어 트레이딩 평균 회귀의 함정: 집행 지연과 거래비용이 실현 수익률에 미치는 영향 분석",
+      "summary": "100개 이상의 ETF 페어를 대상으로 통계적 차익거래 전략을 백테스트한 결과, 이론적으로 평균 회귀가 완벽하게 발생하더라도 체결 지연과 슬리피지·수수료로 인해 투자자가 확보할 수 있는 실제 알파가 급격히 잠식됨을 실증했습니다.",
+      "insight": "순수 가격 괴리 기반의 퀀트 전략이라도 고주파 인프라와 체결 알고리즘이 뒷받침되지 않으면 이론적 수익이 대부분 비용으로 증발하므로 집행 비용 모델링이 백테스트의 핵심 변수입니다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.49486v1"
+        }
+      ],
+      "rawTitles": [
+        "The Cost of Waiting When Mean Reversion Fails to Pay What Investors Capture after Execution and Costs"
+      ]
+    },
     {
       "id": "20261231-1101-1",
       "date": "2026-12-31",
