@@ -1,6 +1,221 @@
 {
-  "updatedAt": "2027-01-01T11:18:51.872358+09:00",
+  "updatedAt": "2027-01-02T11:19:32.103335+09:00",
   "items": [
+    {
+      "id": "20270102-1119-1",
+      "date": "2027-01-02",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "AI 안전·규제",
+      "title": "뉴욕주 'RAISE Act' 1월 1일 전격 발효… 오픈AI·앤스로픽 등 6대 AI 기업 안전 사고 보고 의무화",
+      "summary": "2027년 1월 1일부로 뉴욕주의 프론티어 AI 안전 규제인 'RAISE Act'가 공식 발효되어 오픈AI, 앤스로픽, 구글, 메타 등 주요 6개 AI 연구소에 엄격한 안전 사고 공시 및 위험 관리 요건이 부과되었습니다. 이번 조치는 딥페이크 제한 및 청소년 알고리즘 보호 등 미 전역 주 단위 테크 규제 본격화의 핵심 신호탄으로 평가받고 있습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "The Verge AI",
+          "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027"
+        },
+        {
+          "label": "CNBC Tech",
+          "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html"
+        }
+      ],
+      "rawTitles": [
+        "Meet the new tech laws of 2027",
+        "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1"
+      ]
+    },
+    {
+      "id": "20270102-1119-2",
+      "date": "2027-01-02",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "데이터 프라이버시",
+      "title": "앤스로픽, 클로드 사용자 채팅 제목·위치 데이터를 외부 플랫폼 'Sift'에 2년간 오전송 시인",
+      "summary": "앤스로픽이 사기 방지 플랫폼인 Sift에 지난 2년 이상 클로드(Claude) 이용자의 채팅 제목과 위치 데이터를 불필요하게 전송해 온 사실을 인정하고 데이터 파이프라인 수정을 발표했습니다. 기업 보안과 프라이버시를 핵심 경쟁력으로 내세우던 앤스로픽의 엔터프라이즈 신뢰도에 적지 않은 타격이 예상됩니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+        }
+      ],
+      "rawTitles": [
+        "Anthropic says it ‘unintentionally’ sent chat and location data to a third party"
+      ]
+    },
+    {
+      "id": "20270102-1119-3",
+      "date": "2027-01-02",
+      "category": "global-ai",
+      "type": "news",
+      "tag": "보안 침해",
+      "title": "AI 음성 녹음기 '플라우드(Plaud)' 해킹 발생… 이용자 통화 녹음본·AI 전사 요약본 유출 위험",
+      "summary": "휴대용 AI 음성 녹음기 대표 기업인 플라우드(Plaud)가 외부 해커의 데이터베이스 침해 사실을 공시하며 이용자의 음성 녹음 파일, 텍스트 전사본, AI 생성 요약본 유출 위험을 알렸습니다. 하드웨어와 AI 클라우드가 결합된 보이스 에이전트 제품군의 엔드투엔드 보안 취약성이 심각한 위협으로 대두되었습니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+        }
+      ],
+      "rawTitles": [
+        "Plaud says a hacker may have accessed your private recordings and conversations"
+      ]
+    },
+    {
+      "id": "20270102-1119-4",
+      "date": "2027-01-02",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "신경망 아키텍처",
+      "title": "Sapience: 뇌의 보완학습이론(CLS) 모방해 장기 기억과 지속 학습을 결합한 하이브리드 LLM",
+      "summary": "단일 트랜스포머의 문맥 확장 한계를 극복하기 위해 대뇌피질-해마 시스템의 보완학습이론을 차용하여 교체 가능한 트랜스포머 리더와 영구 저장소를 결합한 하이브리드 모델 'Sapience'가 공개되었습니다. 모델은 빠른 에피소드 회상과 느린 일반화 구조를 분리해 치명적 망각 없이 방대한 컨텍스트 추론을 수행합니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.51130v1"
+        }
+      ],
+      "rawTitles": [
+        "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning"
+      ]
+    },
+    {
+      "id": "20270102-1119-5",
+      "date": "2027-01-02",
+      "category": "global-ai",
+      "type": "paper",
+      "tag": "월드 모델",
+      "title": "LaFree: 행동 라벨 없이 비디오만으로 물리 동역학을 사전학습하는 JEPA 기반 월드 모델",
+      "summary": "모든 에피소드 단계마다 행동 라벨이 필요했던 기존 월드 모델의 한계를 넘어, 비디오 프레임 간 변화를 이산 코드로 인코딩해 라벨 없는 영상 데이터만으로 물리 동역학을 학습하는 'LaFreeWM'이 제안되었습니다. 로봇 환경에서 매우 적은 양의 행동 데이터만으로도 정밀한 물리 제어 및 미래 예측을 달성합니다.",
+      "insight": "",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.51122v1"
+        }
+      ],
+      "rawTitles": [
+        "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models"
+      ]
+    },
+    {
+      "id": "20270102-1119-6",
+      "date": "2027-01-02",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "다물체 동역학",
+      "title": "LLM 에이전트 기반 다물체 동역학(MBD) 모델 상호 변환 및 오차 검증 프레임워크",
+      "summary": "미분대수방정식(DAE), 재귀 공식, 기호 네트워크 등 해석 툴마다 상이한 좌표계와 관성 표기법을 LLM 에이전트가 자동으로 상호 변환하고 물리적 유효성을 다단계로 교차 검증하는 시스템이 개발되었습니다. 서로 다른 CAE 소프트웨어 간 모델 변환 과정에서 발생하는 구속조건 누락 및 수치 발산 문제를 획기적으로 낮췄습니다.",
+      "insight": "복잡한 메커니즘 모델의 소프트웨어 간 포팅과 수치 입력 코드 생성 업무는 빠르게 자동화되겠으나, 변환 결과물의 비선형 관성 커플링 오류나 특이점(Singularity) 문제를 물리적 직관으로 최종 판정하는 기계 엔지니어의 도메인 검증 역할은 더욱 중요해집니다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.51172v1"
+        }
+      ],
+      "rawTitles": [
+        "Cross-solver multibody modelling and verification with language-model agents"
+      ]
+    },
+    {
+      "id": "20270102-1119-7",
+      "date": "2027-01-02",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "시뮬레이션 역문제",
+      "title": "미분 불가능한 블랙박스 시뮬레이터를 위한 고차원 베이지안 역문제(Inversion) 추론 기법",
+      "summary": "수문학 및 지하 지층 모델링 등 도함수(Derivative) 산출이 불가능한 복잡한 블랙박스 엔지니어링 시뮬레이터를 대상으로 고차원 매개변수를 역추정하는 베이지안 인버전 기법이 발표되었습니다. 기존 고비용 HMC(해밀토니안 MCMC)의 미분 의존성을 탈피하면서도 수천 개의 미지 변수를 효율적으로 최적화합니다.",
+      "insight": "실험·시추 데이터에 맞춰 시뮬레이션 매개변수를 수동 튜닝하던 반복 작업이 자동화되는 반면, 현장 계측 데이터의 노이즈 필터링과 비현실적인 해를 배제하는 지반·유체 역학적 경계조건 설정은 엔지니어의 핵심 전문성으로 남을 것입니다.",
+      "sources": [
+        {
+          "label": "arXiv AI/Agents",
+          "url": "https://arxiv.org/abs/2612.51164v1"
+        }
+      ],
+      "rawTitles": [
+        "High-dimensional Bayesian Inversion with Black-box Simulators",
+        "High-dimensional Bayesian Inversion with Black-box Simulators"
+      ]
+    },
+    {
+      "id": "20270102-1119-8",
+      "date": "2027-01-02",
+      "category": "engineering",
+      "type": "paper",
+      "tag": "로보틱스",
+      "title": "DreamOne: 비디오 드림(Dreaming) 자가 개선으로 미지의 물리 작업에 적응하는 로봇 월드-액션 모델",
+      "summary": "비디오 생성 지식을 로봇 제어 행동으로 전이하기 위해, 가상 미래 비디오를 '꿈(Dreaming)' 형태로 시뮬레이션하여 액션 예측 성능을 스스로 개선하는 통일 월드-액션 프레임워크 'DreamOne'이 제시되었습니다. 시각적 예측의 물리적 타당성을 검증 피드백으로 활용하여 미지의 조작 환경 적응력을 크게 높였습니다.",
+      "insight": "기존의 정형화된 로봇 모션 플래닝과 티칭 작업이 AI 비디오 시뮬레이션으로 대체될 위기가 있으나, 액추에이터 토크 한계와 실물 환경 접촉 시의 비선형 반력 등 실제 하드웨어 안전 규격을 보정하는 설계 엔지니어의 역할이 성패를 좌우합니다.",
+      "sources": [
+        {
+          "label": "arXiv Engineering/Robotics/PDE",
+          "url": "https://arxiv.org/abs/2612.51192v1"
+        }
+      ],
+      "rawTitles": [
+        "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models"
+      ]
+    },
+    {
+      "id": "20270102-1119-9",
+      "date": "2027-01-02",
+      "category": "finance",
+      "type": "paper",
+      "tag": "가상화폐",
+      "title": "CEX-DEX 차익거래의 블록 대기 시차를 극복하는 우선순위 수수료 및 선형 헷지 최적화 모델",
+      "summary": "중앙화 거래소(CEX)의 즉시 체결과 탈중앙화 거래소(DEX)의 블록 생성 대기 시간 사이의 비대칭 시차를 정량화하고, 가스 우선순위 수수료와 CEX 헷지 비율을 동시 최적화하는 수리 모델이 공개되었습니다. 온체인 실행 지연에 따른 역선택 위험과 마이너 착취 가치(MEV) 경쟁 비용을 최소화하는 전략적 기반을 제공합니다.",
+      "insight": "온체인 디파이 시장과 전통 CEX 간 시차 노출 위험을 수학적으로 통제할 수 있게 됨에 따라, 크립토 퀀트 펀드의 무위험 차익거래 집행 수익성이 제고되고 MEV 가스비 과다 소모 리스크를 방어할 수 있습니다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.50312v1"
+        }
+      ],
+      "rawTitles": [
+        "Priority Fees and Hedge Design in Cross-Venue Arbitrage between Centralized and Decentralized Exchanges"
+      ]
+    },
+    {
+      "id": "20270102-1119-10",
+      "date": "2027-01-02",
+      "category": "finance",
+      "type": "paper",
+      "tag": "가상화폐",
+      "title": "솔버 경매(Solver Auction) 기반 DEX의 체결 실패 리스크를 제어하는 중첩 캘리브레이션 평가법",
+      "summary": "CoW Protocol 등 인텐트 기반 탈중앙화 거래소에서 최적 호가를 제시한 솔버가 체결에 실패할 경우를 대비해, 차순위 백업 응답들의 집행 품질을 정량 검증하는 통계적 프레임워크가 제시되었습니다. 단순 응답 수가 아닌 백업의 가격 충격 방어도를 사전에 인증하여 악의적 주문 취소나 가격 왜곡을 차단합니다.",
+      "insight": "인텐트(Intent) 기반 탈중앙화 거래 인프라에서 솔버의 담합이나 체결 불발로 인한 대규모 슬리피지 리스크를 계량화함으로써, 기관급 자금의 온체인 디파이 유입을 위한 집행 안정성이 크게 향상될 수 있습니다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.50316v1"
+        }
+      ],
+      "rawTitles": [
+        "Certifying Backup Quality in Solver Auctions: Optimal Nested Calibration Paths"
+      ]
+    },
+    {
+      "id": "20270102-1119-11",
+      "date": "2027-01-02",
+      "category": "finance",
+      "type": "paper",
+      "tag": "주식",
+      "title": "거듭제곱 과도 충격(Power-Law Impact) 하에서 N-플레이어 최적 대량 주문 집행 게임 모델 규명",
+      "summary": "복수의 대형 기관 트레이더가 시장에 진입할 때 발생하는 거듭제곱 형태의 과도 시장 충격 커널 하에서 내생적 블록 거래 배제와 최적 분할 집행 경로를 도출한 닫힌 형태(Closed-form) 해가 발표되었습니다. 기존 유계 커널 모델의 이론적 허점을 극복하고 다자간 유동성 경합 시 발생하는 충격 비용 감쇠 현상을 수학적으로 증명했습니다.",
+      "insight": "대형 펀드들의 동시 리밸런싱 환경에서 마켓 임팩트로 인한 거래 비용 누수를 방지하고, 기관용 알고리즘 VWAP/TWAP 주문 최적화 엔진의 슬리피지 추정 오차를 크게 줄일 수 있는 이론적 근거를 제공합니다.",
+      "sources": [
+        {
+          "label": "arXiv Quant Finance",
+          "url": "https://arxiv.org/abs/2612.50826v1"
+        }
+      ],
+      "rawTitles": [
+        "Optimal Execution Games with Power-Law Transient Impact"
+      ]
+    },
     {
       "id": "20270101-1118-1",
       "date": "2027-01-01",
